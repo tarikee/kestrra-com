@@ -31,7 +31,7 @@ export function SiteNav() {
       }}
     >
       <nav
-        className="flex items-center justify-between px-[var(--margin)] py-5"
+        className="flex items-center justify-between px-[var(--margin)] py-3.5"
         aria-label={t.nav.siteLabel}
       >
         <Link
@@ -42,7 +42,7 @@ export function SiteNav() {
           <Wordmark className="h-[1.05rem] w-auto" />
         </Link>
         <PhoneMenu pathname={pathname} />
-        <div className="hidden items-baseline gap-7 whitespace-nowrap md:flex">
+        <div className="hidden items-center gap-7 whitespace-nowrap md:flex">
           <PhotoMenu pathname={pathname} />
           <Link
             href={h("/dev")}
@@ -60,13 +60,25 @@ export function SiteNav() {
           >
             {t.nav.about}
           </Link>
-          <Link href={h("/inquiry")} className="tap t-color text-hi underline decoration-[rgb(255_255_255/0.28)] underline-offset-[6px] hover:decoration-[rgb(255_255_255/0.7)]">
-            {t.nav.inquire}
-          </Link>
+          <InquireButton on={pathname === "/inquiry"} />
           <LangSwitch />
         </div>
       </nav>
     </header>
+  );
+}
+
+/** the inquiry, as a button in the header row on every page */
+function InquireButton({ on }: { on?: boolean }) {
+  const t = useDict().common;
+  const h = useHref();
+  return (
+    <Link href={h("/inquiry")} className="btn btn-sm relative z-20" aria-current={on ? "page" : undefined}>
+      <span className="btn-label">{t.nav.inquire}</span>
+      <span className="btn-arrow" aria-hidden="true">
+        <span>→</span>
+      </span>
+    </Link>
   );
 }
 
@@ -88,8 +100,8 @@ function PhoneMenu({ pathname }: { pathname: string }) {
     { href: "/film", label: t.nav.film, on: pathname === "/film" },
     { href: "/gallery", label: t.nav.gallery, on: pathname === "/gallery" },
     { href: "/dev", label: t.nav.development, on: pathname === "/dev" },
+    { href: "/services", label: t.nav.services, on: pathname === "/services" },
     { href: "/about", label: t.nav.about, on: pathname === "/about" },
-    { href: "/inquiry", label: t.nav.inquire, on: pathname === "/inquiry" },
   ];
 
   useEffect(() => setOpen(false), [pathname]);
@@ -114,7 +126,8 @@ function PhoneMenu({ pathname }: { pathname: string }) {
   }, [open]);
 
   return (
-    <div className="md:hidden">
+    <div className="flex items-center gap-5 md:hidden">
+      {!open && pathname !== "/inquiry" && <InquireButton />}
       <button
         ref={btn}
         type="button"
@@ -140,6 +153,19 @@ function PhoneMenu({ pathname }: { pathname: string }) {
             </li>
           ))}
         </ul>
+        <div className="px-[var(--margin)] pt-8">
+          <Link
+            href={h("/inquiry")}
+            aria-current={pathname === "/inquiry" ? "page" : undefined}
+            className="btn w-full"
+            onClick={() => setOpen(false)}
+          >
+            <span className="btn-label flex-1">{t.nav.inquire}</span>
+            <span className="btn-arrow" aria-hidden="true">
+              <span>→</span>
+            </span>
+          </Link>
+        </div>
         <div className="px-[var(--margin)] pt-6">
           <LangSwitch />
         </div>

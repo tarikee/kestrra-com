@@ -1,0 +1,79 @@
+/* The opening of every page but home: the words low on the left in one
+   fixed order, the right side holding what the page is about. */
+.hero {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: 2.5vw;
+  align-items: end;
+  margin-inline: var(--margin);
+  padding-top: calc(var(--nav) + 5svh);
+}
+.words {
+  grid-column: 1 / -1;
+  position: relative;
+  z-index: 2;
+  min-width: 0;
+}
+.aside {
+  grid-column: 1 / -1;
+  margin-top: 2rem;
+  min-width: 0;
+}
+/* phone: the photo hangs on top and fades under the words, as on home */
+.media {
+  grid-column: 1 / -1;
+  order: -1;
+  position: relative;
+  height: 42svh;
+  margin: 0 calc(-1 * var(--margin)) -2.5rem;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 12%, #000 60%, transparent 100%);
+  mask-image: linear-gradient(to bottom, transparent 0, #000 12%, #000 60%, transparent 100%);
+}
+.media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+@media (min-width: 768px) {
+  .hero {
+    padding-top: calc(var(--nav) + 9svh);
+  }
+  .words {
+    grid-column: 1 / span 7;
+  }
+  .aside {
+    grid-column: 9 / span 4;
+    margin-top: 0;
+  }
+  /* a screen, or an aside with more to hold: the words take six columns, it five */
+  .v-media .words,
+  .wide .words {
+    grid-column: 1 / span 6;
+  }
+  .v-media .aside,
+  .wide .aside {
+    grid-column: 8 / span 5;
+  }
+  .has-media {
+    min-height: min(88svh, 60rem);
+    padding-bottom: 8svh;
+  }
+  .media {
+    position: absolute;
+    inset: 0 calc(-1 * var(--margin)) 0 auto;
+    width: 62vw;
+    height: auto;
+    margin: 0;
+    order: 0;
+    -webkit-mask-image: linear-gradient(to right, transparent 0, transparent 6%, #000 55%);
+    mask-image: linear-gradient(to right, transparent 0, transparent 6%, #000 55%);
+  }
+  /* one mask per layer, as in hero-frame.module.css */
+  .media img {
+    -webkit-mask-image: linear-gradient(to top, transparent 0, #000 32%);
+    mask-image: linear-gradient(to top, transparent 0, #000 32%);
+  }
+}

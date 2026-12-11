@@ -18,7 +18,7 @@
   --color-hairline-strong: rgb(255 255 255 / 0.14);
   --color-hi: rgb(255 255 255 / 0.92);
   --color-mid: rgb(255 255 255 / 0.64);
-  --color-low: rgb(255 255 255 / 0.52);
+  --color-low: rgb(255 255 255 / 0.62);
   /* values in label/value pairs (dates, counts, shots): brighter than the
      names beside them, which keep --color-low / --color-mid */
   --color-value: rgb(255 255 255 / 0.74);
@@ -587,7 +587,7 @@ body[data-plate] footer {
 }
 .wall {
   padding-inline: var(--margin);
-  padding-bottom: 16svh;
+  padding-bottom: 0;
 }
 @media (max-width: 767px) {
   /* The phone gets the same wall, re-packed — not a column of everything.
@@ -820,7 +820,7 @@ body[data-plate] footer {
   min-height: 2.6rem;
   background: transparent;
   border: 0;
-  border-bottom: 1px solid rgb(241 239 236 / 0.28);
+  border-bottom: 1px solid rgb(241 239 236 / 0.42);
   border-radius: 0;
   padding: 0.55rem 0;
   color: var(--color-hi);
@@ -828,7 +828,7 @@ body[data-plate] footer {
   transition: border-color var(--duration-fast) var(--ease-out);
 }
 .field:hover {
-  border-bottom-color: rgb(241 239 236 / 0.55);
+  border-bottom-color: rgb(241 239 236 / 0.65);
 }
 .field:focus {
   outline: none;
@@ -1099,11 +1099,19 @@ body[data-plate] footer {
   transition: transform var(--duration-medium) var(--ease-smooth-out);
 }
 .btn:hover,
+.cta-block:hover .btn,
+.cta-block:focus-visible .btn,
+.group:hover .btn-row,
+.group:focus-visible .btn-row,
 .btn:focus-visible {
   color: var(--color-ground);
   border-color: var(--color-hi);
 }
 .btn:hover::before,
+.cta-block:hover .btn::before,
+.cta-block:focus-visible .btn::before,
+.group:hover .btn-row::before,
+.group:focus-visible .btn-row::before,
 .btn:focus-visible::before {
   transform: scaleX(1);
 }
@@ -1139,13 +1147,18 @@ body[data-plate] footer {
   transition: border-color var(--duration-medium) var(--ease-smooth-out);
 }
 .btn:hover .btn-arrow,
+.cta-block:hover .btn .btn-arrow,
+.group:hover .btn-row .btn-arrow,
+.group:focus-visible .btn-row .btn-arrow,
 .btn:focus-visible .btn-arrow {
   border-color: rgb(8 9 10 / 0.22);
 }
 .btn-arrow > span {
   transition: transform var(--duration-fast) var(--ease-smooth-out);
 }
-.btn:hover .btn-arrow > span {
+.btn:hover .btn-arrow > span,
+.cta-block:hover .btn .btn-arrow > span,
+.group:hover .btn-row .btn-arrow > span {
   transform: translateX(0.2rem);
 }
 @media (prefers-reduced-motion: reduce) {
@@ -1902,12 +1915,111 @@ textarea {
   text-decoration-color: rgb(255 255 255 / 0.7);
 }
 
-/* ── The footer — one line of who and where, one line of doors ─────────
-   Everything sits on one baseline. The Instagram and GitHub marks close the
-   row as a pair, in the links' own color, centred on the letters. ── */
-/* 0.9rem between the two glyphs; each still carries .tap's padding */
-.site-foot .mark-link + .mark-link {
-  margin-left: calc(0.9rem - 0.7rem);
+/* ── The footer — a darker panel the page sits above ──────────────────
+   A shade deeper than the ground (a see-through dark layer, so the room's
+   ground still shows; never flat black), lit faintly from the top left where the mark
+   sits, with the page's shadow falling over its top edge. One framed mark
+   holds the eye; the rest is grouped tight around it. ── */
+.site-foot {
+  background:
+    radial-gradient(48rem 22rem at 8% 0%, rgb(255 255 255 / 0.035), transparent 70%),
+    linear-gradient(180deg, #17181a 0%, #0f1011 100%);
+  border-top: 1px solid var(--color-hairline);
+  box-shadow:
+    inset 0 22px 30px -26px rgb(0 0 0 / 0.55),
+    0 -24px 50px -30px rgb(0 0 0 / 0.45);
+}
+
+/* the mark in corner brackets: the frame takes light on hover, nothing moves */
+.foot-frame {
+  position: relative;
+  padding: clamp(1.1rem, 1.6vw, 1.5rem) clamp(1.3rem, 2vw, 1.85rem);
+  --fc: rgb(255 255 255 / 0.42);
+  --fl: 0.85rem;
+}
+.foot-frame::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(var(--fc), var(--fc)) top left / var(--fl) 1px no-repeat,
+    linear-gradient(var(--fc), var(--fc)) top left / 1px var(--fl) no-repeat,
+    linear-gradient(var(--fc), var(--fc)) top right / var(--fl) 1px no-repeat,
+    linear-gradient(var(--fc), var(--fc)) top right / 1px var(--fl) no-repeat,
+    linear-gradient(var(--fc), var(--fc)) bottom left / var(--fl) 1px no-repeat,
+    linear-gradient(var(--fc), var(--fc)) bottom left / 1px var(--fl) no-repeat,
+    linear-gradient(var(--fc), var(--fc)) bottom right / var(--fl) 1px no-repeat,
+    linear-gradient(var(--fc), var(--fc)) bottom right / 1px var(--fl) no-repeat;
+  opacity: 0.8;
+  transition: opacity var(--duration-fast) var(--ease-out);
+}
+.foot-frame::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(closest-side, rgb(255 255 255 / 0.05), transparent);
+  opacity: 0;
+  transition: opacity var(--duration-fast) var(--ease-out);
+}
+.foot-frame:hover::before,
+.foot-frame:focus-visible::before {
+  opacity: 1;
+  --fc: rgb(255 255 255 / 0.9);
+}
+.foot-frame:hover::after,
+.foot-frame:focus-visible::after {
+  opacity: 1;
+}
+.foot-frame:focus-visible {
+  outline: none;
+}
+
+/* column labels: small letter-spaced mono caps */
+.foot-label {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  line-height: 1.4;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+/* links sit at a close 2rem pitch for a mouse and open to 44px under a finger */
+.foot-link {
+  min-height: 2rem;
+  line-height: 1.3;
+}
+@media (pointer: coarse) {
+  .foot-link {
+    min-height: 2.75rem;
+  }
+}
+
+/* the two marks: round 44px targets, in the links' own color */
+/* square, the same box as the .btn arrow: hairline, faint fill, and on
+   hover the same light fill with the icon in the ground's color */
+.foot-social {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 3rem;
+  height: 3rem;
+  border: 1px solid rgb(255 255 255 / 0.34);
+  background: rgb(255 255 255 / 0.03);
+  font-size: 1.05rem;
+  transition: background-color var(--duration-medium) var(--ease-smooth-out),
+    border-color var(--duration-medium) var(--ease-smooth-out),
+    color var(--duration-medium) var(--ease-smooth-out);
+}
+.foot-social:hover,
+.foot-social:focus-visible {
+  background: var(--color-hi);
+  border-color: var(--color-hi);
+  color: var(--color-ground);
+}
+.foot-social .mark-glyph {
+  vertical-align: 0;
 }
 
 /* ── Photo & film (components/nav.tsx) ─────────────────────────────────
@@ -2574,4 +2686,117 @@ a.about-tile:focus-visible img {
 .inq-form:has(input[name="kind"][value="web"]:checked) .inq-photo,
 .inq-form:has(input[name="kind"][value="both"]:checked) .inq-photo {
   display: none;
+}
+.inq-photo-budget {
+  display: none;
+}
+.inq-form:has(input[name="kind"][value="photo"]:checked) .inq-photo-budget {
+  display: block;
+}
+
+/* ── Page hero and spacing scale ── */
+/* one scale for every gap, used like --margin: mt-[var(--space-section)] */
+:root {
+  --space-1: 0.5rem;
+  --space-2: 1rem;
+  --space-3: 2rem;
+  /* a section head to its content, when they stack */
+  --space-head: clamp(2.5rem, 3.5vw, 3.5rem);
+  /* items inside a section; a page head to its first section; the CTA to the footer */
+  --space-block: clamp(3rem, 5vw, 4.5rem);
+  /* between any two sections, and the last one to the CTA */
+  --space-section: clamp(4rem, 7vw, 6rem);
+  /* page titles below the home mark: two lines stand about as tall as it */
+  --text-hero: clamp(2.375rem, 1.4rem + 3.6vw, 4.75rem);
+}
+.type-hero {
+  font-size: var(--text-hero);
+  font-weight: 460;
+  letter-spacing: -0.028em;
+  line-height: 1.02;
+}
+
+/* ── Header button, form and lab strip ── */
+
+/* the compact button: the header's inquiry, a set's "open", the lab links */
+.btn-sm {
+  min-height: 2.25rem;
+  font-size: var(--text-caption);
+}
+.btn-sm .btn-label {
+  padding-inline: 0.875rem;
+}
+.btn-sm .btn-arrow {
+  width: 2.25rem;
+}
+.site-nav .btn-sm[aria-current="page"] {
+  border-color: var(--color-hi);
+}
+
+/* the room a shade deeper, so the photographs carry more of the light */
+body::before,
+.ground-live {
+  filter: brightness(0.74);
+}
+
+/* the message gets a box, so it reads as a place to write */
+textarea.field {
+  min-height: 9rem;
+  margin-top: 0.5rem;
+  padding: 0.75rem 0.875rem;
+  border: 1px solid rgb(241 239 236 / 0.42);
+}
+textarea.field:hover {
+  border-color: rgb(241 239 236 / 0.65);
+}
+textarea.field:focus {
+  border-color: var(--color-hi);
+  box-shadow: inset 0 0 0 1px var(--color-hi);
+}
+.field-error textarea.field,
+textarea.field:user-invalid {
+  border-color: rgb(255 255 255 / 0.85);
+  border-width: 2px;
+}
+
+/* form choices: boxes in the .btn language; the chosen one fills with light */
+.choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.choice {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: 0.35rem 1rem;
+  border: 1px solid rgb(255 255 255 / 0.34);
+  background: rgb(255 255 255 / 0.03);
+  color: var(--color-mid);
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  transition: color var(--duration-fast) var(--ease-out),
+    border-color var(--duration-fast) var(--ease-out),
+    background-color var(--duration-fast) var(--ease-out);
+}
+.choice:hover {
+  color: var(--color-hi);
+  border-color: rgb(255 255 255 / 0.7);
+}
+.choice:has(:checked) {
+  background: var(--color-hi);
+  border-color: var(--color-hi);
+  color: var(--color-ground);
+}
+.choice:has(:focus-visible) {
+  outline: 1px solid var(--color-hi);
+  outline-offset: 4px;
+}
+.field-error .choice {
+  border-color: rgb(255 255 255 / 0.85);
+}
+@media (prefers-reduced-motion: reduce) {
+  .choice {
+    transition: none;
+  }
 }

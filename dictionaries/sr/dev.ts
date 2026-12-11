@@ -1,7 +1,7 @@
 import type { dev as En } from "../en/dev";
 
 export const dev: typeof En = {
-  h1Sr: "Kestrra, sajtovi, aplikacije i softver, izrađeni u Beogradu",
+  h1Sr: "Izrada sajtova i aplikacija, Kestrra Studio iz Beograda",
   tags: "sajtovi · aplikacije · softver",
   lead: "Sajtovi i aplikacije za firme, uz fotografije koje idu uz njih.",
   body: "Dizajn, izrada, hosting i održavanje, od početka do kraja. Ovaj sajt takođe.",
@@ -11,13 +11,14 @@ export const dev: typeof En = {
   sectionHead: "Sajtovi i aplikacije",
   selected: "izabrani radovi",
   ownTools: "sopstveni alati i eksperimenti",
+  lab: "Lab",
   get: {
     head: "Šta dobijate",
     rows: [
       ["Dizajn", "Raspored, tipografija i pokret nacrtani za vašu firmu, stranu po stranu."],
-      ["Izrada", "Pisano u kodu i provereno na telefonima i računarima. Ovaj sajt radi na Next.js i React tehnologijama."],
+      ["Izrada", "Na tehnologiji koja odgovara projektu, provereno na telefonima i računarima."],
       ["Fotografije", "Fotografije snimljene za vaš sajt, na licu mesta. [Tarik: da li su fotografije deo ponude i koliko ih ima?]"],
-      ["Hosting", "Na Cloudflare Workers, kao i ovaj sajt. [Tarik: da li je hosting uključen i ko vodi nalog?]"],
+      ["Hosting", "Na hostingu koji odgovara sajtu, ili tamo gde je već. [Tarik: da li je hosting uključen i ko vodi nalog?]"],
       ["Dva jezika", "Ovaj sajt radi na engleskom i srpskom. [Tarik: da li je drugi jezik uključen ili se doplaćuje?]"],
       ["Osnove pretrage", "Naslovi strana, opisi, sitemap i jezičke varijante, kao na ovom sajtu."],
       ["Posle objave", "Opcioni mesečni plan održavanja, ispod."],
@@ -36,6 +37,7 @@ export const dev: typeof En = {
     head: "Plan održavanja",
     note: "Opciono. Mesečni plan za održavanje sajta posle objave. [Tarik: uslovi: minimalan broj meseci, otkazni rok, cena dodatnog rada, vreme odgovora]",
     price: "· cena na upit",
+    more: "Održavanje sajta, detaljno →",
     tiers: [
       ["Care", "Ažuriranje softvera i bezbednost, rezervne kopije, praćenje dostupnosti sajta i mesečni izveštaj."],
       ["Care + izmene", "Sve iz Care, plus nekoliko sati izmena mesečno. [Tarik: koliko sati]"],
@@ -47,10 +49,10 @@ export const dev: typeof En = {
     items: [
       ["Koliko traje izrada sajta?", "[Tarik: koliko traje tipičan sajt]"],
       ["Koliko košta izrada sajta?", "Svaki sajt se računa posebno, prema broju strana, jezika i fotografija. Pismenu ponudu dobijate pre nego što se bilo šta dogovori."],
-      ["Šta je sa sajtom kad je objavljen?", "Plan održavanja iznad je opcion. [Tarik: šta ako ga klijent ne uzme]"],
-      ["Da li su domen i hosting uključeni?", "Ovaj sajt radi na Cloudflare Workers. [Tarik: da li su domen i hosting u ceni i ko je vlasnik]"],
-      ["Da li je SEO uključen?", "Naslovi strana, opisi, sitemap i jezičke varijante su ugrađeni, kao na ovom sajtu. [Tarik: potvrdi šta je uključeno za klijente i da li se obećava pozicija]"],
-      ["Mogu li sam da menjam sajt?", "Apartment Renovation NYC radi na WordPress-u sa Elementor-om. Ovaj sajt je pisan u kodu, pa izmene idu preko nas. [Tarik: nudiš li CMS ili WordPress na zahtev?]"],
+      ["Šta je sa sajtom kad je objavljen?", "Zavisno od dogovora, prvi mesec održavanja dobijate besplatno. Posle toga je plan održavanja opcion: sajt ostaje vaš i radi i bez njega."],
+      ["Da li su domen i hosting uključeni?", "Hosting biramo prema sajtu, a možemo raditi i na vašem postojećem. [Tarik: da li su domen i hosting u ceni i ko je vlasnik]"],
+      ["Da li je SEO uključen?", "Da. Svaki sajt dobija tehnički SEO: brze strane, naslove i opise pisane za pretragu, strukturirane podatke za Google, sitemap i jezičke varijante."],
+      ["Mogu li sam da menjam sajt?", "Da, ako to želite. Sajt pravimo na sistemu u kom sami menjate tekstove i slike, na primer na WordPress-u."],
     ],
   },
   ctaQuestion: "Imate sajt ili aplikaciju na umu?",
@@ -96,7 +98,7 @@ export const dev: typeof En = {
       alt: "Početna strana Aether studio: veliki naslov „Digital worlds that feel inevitable“ na tamnoljubičastoj pozadini.",
     },
     lunasol: {
-      line: "Proceduralna roguelite arkadna igra: generisani lavirinti, prodavnica i relikvije između partija. Projekat sa univerzitetskog kursa.",
+      line: "Proceduralna roguelite arkadna igra: generisani lavirinti, prodavnica i relikvije između partija.",
       role: "jedan od troje programera",
       alt: "Prodavnica u igri LunaSol: pikselart pećina sa policama osvetljenim svećama ispod okačenog znaka „The Shop“.",
     },

@@ -16,10 +16,15 @@ export function PaletteStrip({
 }) {
   if (colors.length === 0) return null;
   return (
-    <div className={`flex flex-wrap gap-x-3 gap-y-2 ${className}`} aria-label={dict(lang).sets.palette}>
+    // one row however narrow the screen, so no color is left alone on a line
+    <div
+      className={`grid max-w-[24rem] gap-x-2 ${className}`}
+      style={{ gridTemplateColumns: `repeat(${colors.length}, minmax(0, 1fr))` }}
+      aria-label={dict(lang).sets.palette}
+    >
       {colors.map((c) => (
         <div key={c}>
-          <div className="h-2 w-9" style={{ background: c }} />
+          <div className="h-2 w-full max-w-9" style={{ background: c }} />
           <div className="type-meta-sm mt-1.5 text-low lowercase">{c}</div>
         </div>
       ))}

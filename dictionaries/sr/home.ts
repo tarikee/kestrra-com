@@ -39,6 +39,7 @@ export const home: typeof En = {
   "email": "E-pošta",
   "instagram": "Instagram",
   "inquiries": "Upiti",
-  "inquiriesValue": "DM, e-pošta ili forma za upit",
+  "inquiriesValue": "DM, e-pošta ili",
+  "inquiriesLink": "forma za upit →",
   "ctaQuestion": "Sajt, aplikacija, snimanje ili video?"
 };

@@ -37,6 +37,7 @@ export const home = {
   "email": "Email",
   "instagram": "Instagram",
   "inquiries": "Inquiries",
-  "inquiriesValue": "DM, email, or the inquiry form",
+  "inquiriesValue": "DM, email, or",
+  "inquiriesLink": "the inquiry form →",
   "ctaQuestion": "A website, an app, a shoot or a video?"
 };

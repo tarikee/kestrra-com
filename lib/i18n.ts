@@ -16,6 +16,8 @@ export const SLUGS: Record<string, string> = {
   gallery: "galerija",
   privacy: "privatnost",
   license: "licenca",
+  services: "usluge",
+  "website-maintenance": "odrzavanje-sajta",
 };
 
 const SR_TO_EN: Record<string, string> = Object.fromEntries(

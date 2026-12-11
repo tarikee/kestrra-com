@@ -352,15 +352,13 @@ export function IndexBlock({ set, index, lang }: { set: WorkSet; index: number; 
                 </p>
               )}
               <PaletteStrip colors={palette} className="mt-7" lang={lang} />
-              <p
-                className="type-meta-sm mt-9 flex items-center gap-2 text-low transition-colors duration-[var(--duration-fast)] group-hover:text-hi"
-                data-lit
-              >
-                {ui.openSet}
-                <span className="inline-block transition-transform duration-[var(--duration-fast)] ease-[var(--ease-smooth-out)] group-hover:translate-x-1">
-                  →
+              {/* the whole block is the link; this is its button, lit with the block */}
+              <span className="btn btn-sm btn-row mt-9">
+                <span className="btn-label">{ui.openSet}</span>
+                <span className="btn-arrow" aria-hidden="true">
+                  <span>→</span>
                 </span>
-              </p>
+              </span>
             </MetaLight>
           </div>
         </div>
@@ -496,15 +494,12 @@ function ThresholdBlock({ set, lang }: { set: WorkSet; lang: Lang }) {
               {fmt(ui.sequenceMeta, { frames: plural(lang, set.images.length, ui.frameForms), when: def.when })}
             </p>
             <p className="type-body mx-auto mt-5 max-w-[34ch] text-mid">{def.blurb}</p>
-            <p
-              className="type-meta-sm mt-10 inline-flex items-center gap-2 text-low transition-colors duration-[var(--duration-fast)] group-hover:text-hi"
-              data-lit
-            >
-              {ui.openSet}
-              <span className="inline-block transition-transform duration-[var(--duration-fast)] ease-[var(--ease-smooth-out)] group-hover:translate-x-1">
-                →
+            <span className="btn btn-sm btn-row mt-10">
+              <span className="btn-label">{ui.openSet}</span>
+              <span className="btn-arrow" aria-hidden="true">
+                <span>→</span>
               </span>
-            </p>
+            </span>
           </MetaLight>
         </div>
       </PointerField>

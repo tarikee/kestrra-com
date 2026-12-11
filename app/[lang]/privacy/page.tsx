@@ -1,6 +1,7 @@
 import { og } from "@/lib/og";
 import type { Metadata } from "next";
-import { LetterLight, MetaLight } from "@/components/letter-light";
+import { MetaLight } from "@/components/letter-light";
+import { PageHero } from "@/components/page-hero";
 import { dict } from "@/dictionaries";
 import { alternates, isLang, type Lang } from "@/lib/i18n";
 
@@ -40,28 +41,16 @@ export default async function PrivacyPage({ params }: { params: Promise<{ lang: 
     ...t.rows,
   ];
   return (
-    <main className="mx-[var(--margin)] pt-[12svh] md:pt-[15svh]">
-      <header>
-        <MetaLight>
-          <p className="type-meta-sm text-low" data-lit>
-            {t.eyebrow}
-          </p>
-          <LetterLight as="h1" className="type-d1 mt-4 text-hi">
-            {t.title}
-          </LetterLight>
-          <p className="type-meta mt-6 text-mid" data-lit>
-            {t.sub}
-          </p>
-        </MetaLight>
-      </header>
-      <MetaLight>
-        <dl className="mt-[7svh] max-w-[880px]">
+    <main>
+      <PageHero variant="plain" title={t.title} tags={[t.eyebrow, t.sub]} />
+      <MetaLight className="mx-[var(--margin)]">
+        <dl className="m-0 mt-[var(--space-block)]">
           {rows.map((r) => (
-            <div key={r.head} className="grid gap-y-2 border-t border-hairline py-6 md:grid-cols-[14rem_1fr] md:gap-x-[2.5vw]">
-              <dt className="type-meta-sm text-low" data-lit>
+            <div key={r.head} className="grid gap-y-2 border-t border-hairline py-6 md:grid-cols-12 md:gap-x-[2.5vw]">
+              <dt className="type-meta-sm text-low md:col-span-4" data-lit>
                 {r.head}
               </dt>
-              <dd className="type-body max-w-[60ch] text-mid" data-selectable>
+              <dd className="type-body m-0 max-w-[60ch] text-mid md:col-span-8" data-selectable>
                 {r.body}
               </dd>
             </div>

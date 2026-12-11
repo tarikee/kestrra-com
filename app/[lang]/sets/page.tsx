@@ -1,11 +1,12 @@
 import { og } from "@/lib/og";
 import type { Metadata } from "next";
 import { dict } from "@/dictionaries";
-import { alternates, isLang, type Lang } from "@/lib/i18n";
+import { alternates, isLang, path, type Lang } from "@/lib/i18n";
 import { getAllSets } from "@/lib/work";
 import { IndexBlock } from "@/components/index-block";
 import { InquiryCta } from "@/components/inquiry-cta";
-import { LetterLight, MetaLight } from "@/components/letter-light";
+import { HeroButton, PageHero } from "@/components/page-hero";
+import { SectionHead } from "@/components/section-head";
 
 export async function generateMetadata({ params }: { params: Promise<{ lang: string }> }): Promise<Metadata> {
   const { lang } = await params;
@@ -28,28 +29,21 @@ export default async function WorkPage({ params }: { params: Promise<{ lang: str
   const sets = all.filter((s) => s !== apart);
 
   return (
-    <main className="pt-[12svh] md:pt-[15svh]">
-      <MetaLight className="mx-[var(--margin)]">
-        <p className="type-meta-sm text-low" data-lit>
-          {t.kicker}
-        </p>
-        <LetterLight as="h1" className="type-d1 mt-4 text-hi">
-          {t.h1}
-        </LetterLight>
-        <p className="type-meta mt-6 max-w-[52ch] text-mid" data-lit>
-          {t.sub}
-        </p>
-      </MetaLight>
+    <main>
+      <PageHero
+        title={t.h1}
+        tags={t.sub.split(" · ")}
+        actions={<HeroButton href={path(lang, "/inquiry?for=photo")} label={dict(lang).inquiry.ctaAction} />}
+      />
 
-      <section id="work" aria-label={t.sectionLabel} className="relative mt-[7svh]">
-        <MetaLight className="mx-[var(--margin)] flex items-baseline justify-between border-b border-hairline pb-4">
-          <h2 className="type-meta-sm text-low" data-lit>
-            {t.indexHead}
-          </h2>
-          <p className="type-meta-sm text-low" data-lit>
-            {t.years}
-          </p>
-        </MetaLight>
+      <section id="work" aria-labelledby="work-head" className="relative mt-[var(--space-block)]">
+        <SectionHead
+          id="work-head"
+          head={t.indexHead.split(" · ")[0]}
+          meta={[...t.indexHead.split(" · ").slice(1), t.years].join(" · ")}
+          lang={lang}
+          className="mx-[var(--margin)]"
+        />
         <div>
           {sets.map((s, i) => (
             <IndexBlock key={s.def.slug} set={s} index={i} lang={lang} />

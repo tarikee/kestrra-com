@@ -12,9 +12,9 @@ import { ClientCredit } from "@/components/client-credit";
 import { Sequence } from "@/components/sequence";
 import { RestoreFocus } from "@/components/restore-focus";
 import { mainFrame } from "@/components/index-block";
-import { LetterLight, MetaLight } from "@/components/letter-light";
+import { MetaLight } from "@/components/letter-light";
 import { SheetLight } from "@/components/sheet-light";
-import { DotList } from "@/components/dot-list";
+import { PageHero } from "@/components/page-hero";
 import { PointerField } from "@/components/pointer-field";
 import { InquiryCta } from "@/components/inquiry-cta";
 import { dict } from "@/dictionaries";
@@ -105,7 +105,7 @@ export default async function SetPage({
   const next = nextDef && nextDef.slug !== "gora-polaroids" ? nextDef : null;
 
   return (
-    <main data-spill={spill} className="pt-[max(5.75rem,12svh)] md:pt-[15svh]">
+    <main data-spill={spill}>
       {!UNLISTED.has(def.slug) && <JsonLd data={setJsonLd(set, lang)} />}
       <RestoreFocus setSlug={def.slug} />
 
@@ -113,44 +113,29 @@ export default async function SetPage({
           same field the index blocks sit in, quieter because this page is for
           reading the work rather than being shown it */}
       <PointerField>
-        <header className="mx-[var(--margin)] grid gap-y-8 md:grid-cols-12 md:gap-x-[2.5vw]">
-          <MetaLight
-            className="md:col-span-7"
-            style={{
-              transform: "translate3d(calc(var(--px, 0) * 6px), calc(var(--py, 0) * 4px), 0)",
-            }}
-          >
-            <BackLink
-              fallback={path(lang, "/sets")}
-              label={t.allSets}
-              className="dev-link t-color type-meta inline-block"
-            />
-            <p className="type-meta-sm mt-8 text-low" data-lit>
-              {def.kind === "commissioned" ? t.commissioned : t.personal}
-            </p>
-            <LetterLight as="h1" className="type-d1 mt-4 text-hi">
-              {def.title}
-            </LetterLight>
-            <p className="type-meta mt-6 text-value" data-lit>
-              <DotList items={[def.discipline, def.when, def.place, plural(lang, images.length, t.frameForms)].filter(Boolean)} />
-            </p>
-          </MetaLight>
-          <div
-            className="md:col-span-4 md:col-start-9 md:self-end"
-            style={{
-              transform: "translate3d(calc(var(--px, 0) * -4px), calc(var(--py, 0) * -3px), 0)",
-            }}
-          >
-            <p className="type-body max-w-[40ch] text-mid">{def.blurb}</p>
-            {def.client && <ClientCredit credit={def.client} className="mt-7" lang={lang} />}
-            <PaletteStrip colors={palette} className="mt-8" lang={lang} />
-          </div>
-        </header>
+        <PageHero
+          lean
+          top={<BackLink fallback={path(lang, "/sets")} label={t.allSets} className="dev-link t-color type-meta inline-block" />}
+          title={def.title}
+          tags={[
+            def.kind === "commissioned" ? t.commissioned : t.personal,
+            ...[def.discipline, def.when, def.place, plural(lang, images.length, t.frameForms)].filter(Boolean),
+          ]}
+          aside={
+            <>
+              <p className="type-body max-w-[40ch] text-mid" data-selectable>
+                {def.blurb}
+              </p>
+              {def.client && <ClientCredit credit={def.client} className="mt-7" lang={lang} />}
+              <PaletteStrip colors={palette} className="mt-8" lang={lang} />
+            </>
+          }
+        />
       </PointerField>
 
       {poster && source && <PosterSpread slug={def.slug} poster={poster} source={source} lang={lang} />}
 
-      <SheetLight className="mt-[12svh] px-[var(--margin)]">
+      <SheetLight className="mt-[var(--space-block)] px-[var(--margin)]">
         {rows.map((row, ri) => (
           <div
             key={ri}
@@ -185,11 +170,7 @@ export default async function SetPage({
         ))}
       </SheetLight>
 
-      {set.def.kind === "commissioned" && (
-        <InquiryCta lang={lang} question={t.ctaQuestion} href="/inquiry?for=photo" className="mt-[16svh]" />
-      )}
-
-      <MetaLight className="mx-[var(--margin)] mt-[14svh] border-t border-hairline pt-8">
+      <MetaLight className="mx-[var(--margin)] mt-[var(--space-block)] border-t border-hairline pt-8">
         <nav className="flex flex-wrap items-baseline justify-between gap-x-8 gap-y-4">
           <Link href={path(lang, "/sets")} className="dev-link t-color type-meta -my-2 py-2" data-lit>
             {t.allSets}
@@ -201,6 +182,10 @@ export default async function SetPage({
           )}
         </nav>
       </MetaLight>
+
+      {set.def.kind === "commissioned" && (
+        <InquiryCta lang={lang} question={t.ctaQuestion} href="/inquiry?for=photo" />
+      )}
     </main>
   );
 }
@@ -220,7 +205,7 @@ function PosterSpread({ slug, poster, source, lang }: { slug: string; poster: Wo
   // a landscape poster runs across two thirds, its line beneath it
   const wide = poster.w > poster.h;
   return (
-    <SheetLight className="mx-[var(--margin)] mt-[12svh]">
+    <SheetLight className="mx-[var(--margin)] mt-[var(--space-block)]">
       <section aria-label={t.poster} className="grid items-end gap-y-8 md:grid-cols-12 md:gap-x-[2.5vw]">
         <div className="max-md:order-2 md:col-span-3">
           <Link

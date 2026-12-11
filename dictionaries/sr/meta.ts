@@ -10,8 +10,8 @@ export const meta: typeof En = {
     "description": "Setovi fotografija iz Beograda i cele Srbije: događaji, kampanje, portreti i lični radovi, svaki u svojoj boji."
   },
   "film": {
-    "title": "Color grading muzičkih spotova, Beograd",
-    "description": "Color grading muzičkih spotova iz Beograda: Bubili, Nanogica i Loša kopija, svaki sa log snimkom i gotovim grejdom jedan pored drugog."
+    "title": "Color grading Beograd · muzički spotovi",
+    "description": "Color grading u Beogradu za muzičke spotove: Bubili, Nanogica i Loša kopija, svaki sa log snimkom i gotovim grejdom jedan pored drugog."
   },
   "dev": {
     "title": "Izrada sajtova i aplikacija, Beograd · Kestrra Studio",

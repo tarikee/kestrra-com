@@ -19,6 +19,7 @@ export const inquiry: typeof En = {
     site: "Trenutni sajt (ako postoji)",
     budget: "Budžet",
     budgets: { u500: "do 500 €", mid: "500–1.500 €", o1500: "preko 1.500 €", unsure: "još ne znam" },
+    photoBudgets: { p150: "do 150 €", p500: "150–500 €", p1500: "500–1.500 €", po1500: "preko 1.500 €", unsure: "još ne znam" },
     whenWeb: "Do kada vam treba?",
     when: "Kada (datum ili period)",
     where: "Gde",

@@ -21,6 +21,7 @@ const INQUIRY_EMAIL = "hello@kestrra.com";
 
 const KINDS = [{ value: "web" }, { value: "both" }, { value: "photo" }] as const;
 const BUDGETS = ["u500", "mid", "o1500", "unsure"] as const;
+const PHOTO_BUDGETS = ["p150", "p500", "p1500", "po1500", "unsure"] as const;
 
 export function InquiryForm() {
   const lang = useLang();
@@ -113,7 +114,7 @@ export function InquiryForm() {
           placeholder=" "
         />
       </Field>
-      {/* the choice is three small doors: each takes the light like a link */}
+      {/* the choice is three small doors, boxed like the buttons */}
       <MetaLight className="md:col-span-2">
         <fieldset className="m-0 min-w-0 border-0 p-0" data-invalid={!!err?.kind} aria-describedby={err?.kind ? "kind-error" : undefined}>
           <legend className="flex w-full items-baseline justify-between p-0">
@@ -124,21 +125,18 @@ export function InquiryForm() {
               </span>
             )}
           </legend>
-          <div className={`mt-2 grid grid-cols-1 gap-y-1 sm:flex sm:flex-wrap sm:gap-x-8 border-b border-hairline pb-3 ${err?.kind ? "field-error" : ""}`}>
+          <div className={`choices mt-3 ${err?.kind ? "field-error" : ""}`}>
             {KINDS.map((k) => (
-              <label key={k.value} className="type-meta t-color group inline-flex cursor-pointer items-baseline gap-2 py-2.5 text-mid has-[:checked]:text-hi has-[:focus-visible]:text-hi hover:text-hi">
+              <label key={k.value} className="choice type-meta">
                 <input
                   type="radio"
                   name="kind"
                   value={k.value}
                   required
                   defaultChecked={v?.kind === k.value}
-                  className="peer sr-only"
+                  className="sr-only"
                 />
-                <span aria-hidden="true" className="relative top-[0.05em] inline-block size-[0.8rem] self-center rounded-full border border-[rgb(241_239_236/0.6)] transition-colors duration-[var(--duration-fast)] group-hover:border-[var(--color-hi)] peer-checked:border-[var(--color-hi)] peer-checked:bg-[var(--color-hi)]" />
-                <span className="peer-checked:underline peer-checked:decoration-[rgb(255_255_255/0.5)] peer-checked:underline-offset-4 peer-focus-visible:underline" data-lit>
-                  {f.kinds[k.value]}
-                </span>
+                <span>{f.kinds[k.value]}</span>
               </label>
             ))}
           </div>
@@ -156,14 +154,28 @@ export function InquiryForm() {
             <span className="type-meta-sm text-mid">{f.budget}</span>
             <span className="type-meta-sm text-mid/70">{f.optional}</span>
           </legend>
-          <div className="mt-2 grid grid-cols-1 gap-y-1 sm:flex sm:flex-wrap sm:gap-x-8 border-b border-hairline pb-3">
+          <div className="choices mt-3">
             {BUDGETS.map((b) => (
-              <label key={b} className="type-meta t-color group inline-flex cursor-pointer items-baseline gap-2 py-2.5 text-mid has-[:checked]:text-hi has-[:focus-visible]:text-hi hover:text-hi">
-                <input type="radio" name="budget" value={b} defaultChecked={v?.budget === b} className="peer sr-only" />
-                <span aria-hidden="true" className="relative top-[0.05em] inline-block size-[0.8rem] self-center rounded-full border border-[rgb(241_239_236/0.6)] transition-colors duration-[var(--duration-fast)] group-hover:border-[var(--color-hi)] peer-checked:border-[var(--color-hi)] peer-checked:bg-[var(--color-hi)]" />
-                <span className="peer-checked:underline peer-checked:decoration-[rgb(255_255_255/0.5)] peer-checked:underline-offset-4 peer-focus-visible:underline" data-lit>
-                  {f.budgets[b]}
-                </span>
+              <label key={b} className="choice type-meta">
+                <input type="radio" name="budget" value={b} defaultChecked={v?.budget === b} className="sr-only" />
+                <span>{f.budgets[b]}</span>
+              </label>
+            ))}
+          </div>
+        </fieldset>
+      </MetaLight>
+      {/* photo and video jobs get their own brackets, shown only for that choice */}
+      <MetaLight className="inq-photo-budget md:col-span-2">
+        <fieldset className="m-0 min-w-0 border-0 p-0">
+          <legend className="flex w-full items-baseline justify-between p-0">
+            <span className="type-meta-sm text-mid">{f.budget}</span>
+            <span className="type-meta-sm text-mid/70">{f.optional}</span>
+          </legend>
+          <div className="choices mt-3">
+            {PHOTO_BUDGETS.map((b) => (
+              <label key={"p" + b} className="choice type-meta">
+                <input type="radio" name="budget" value={b} defaultChecked={v?.budget === b} className="sr-only" />
+                <span>{f.photoBudgets[b]}</span>
               </label>
             ))}
           </div>

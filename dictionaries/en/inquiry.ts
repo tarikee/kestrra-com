@@ -17,6 +17,7 @@ export const inquiry = {
     site: "Current website",
     budget: "Budget",
     budgets: { u500: "under 500 €", mid: "500–1,500 €", o1500: "over 1,500 €", unsure: "not sure yet" },
+    photoBudgets: { p150: "under 150 €", p500: "150–500 €", p1500: "500–1,500 €", po1500: "over 1,500 €", unsure: "not sure yet" },
     whenWeb: "When do you need it?",
     when: "When (date or season)",
     where: "Where",

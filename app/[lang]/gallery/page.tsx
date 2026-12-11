@@ -8,7 +8,7 @@ import { collect, buildWall } from "@/lib/gallery";
 import { exifLine } from "@/lib/exif";
 import { GalleryWall, type SlimFrame } from "@/components/gallery-wall";
 import { Pic } from "@/components/pic";
-import { LetterLight, MetaLight } from "@/components/letter-light";
+import { PageHero } from "@/components/page-hero";
 
 export async function generateMetadata({ params }: { params: Promise<{ lang: string }> }): Promise<Metadata> {
   const { lang } = await params;
@@ -51,19 +51,9 @@ export default async function GalleryPage({ params }: { params: Promise<{ lang: 
   }));
 
   return (
-    <main className="pt-[12svh] md:pt-[15svh]">
-      <MetaLight className="mx-[var(--margin)]">
-        <p className="type-meta-sm text-low" data-lit>
-          {t.kicker}
-        </p>
-        <LetterLight as="h1" className="type-d1 mt-4 text-hi">
-          {t.h1}
-        </LetterLight>
-        {/* the ordering is the page, so it is the one thing worth saying */}
-        <p className="type-meta mt-6 max-w-[52ch] text-mid" data-lit>
-          {t.sub}
-        </p>
-      </MetaLight>
+    <main>
+      {/* the ordering is the page, so it is the one thing worth saying */}
+      <PageHero title={t.h1} tags={[t.sub]} />
 
       <GalleryWall frames={slim}>
         {wall.rows.map((row, ri) => (

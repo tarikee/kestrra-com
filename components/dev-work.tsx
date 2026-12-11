@@ -140,12 +140,12 @@ export function DevRow({ p, index, lang }: { p: DevProject; index: number; lang:
 }
 
 /** a button straight to the live product, or to its code when it has none */
-function TryIt({ p }: { p: DevProject }) {
+function TryIt({ p, small }: { p: DevProject; small?: boolean }) {
   const href = p.live ?? p.code;
   if (!p.cta || !href) return null;
   return (
-    <div className="mt-6">
-      <a href={href} target="_blank" rel="noopener noreferrer" className="btn pointer-events-auto">
+    <div className={small ? "mt-5" : "mt-6"}>
+      <a href={href} target="_blank" rel="noopener noreferrer" className={`btn pointer-events-auto ${small ? "btn-sm" : ""}`}>
         <span className="btn-label">{p.cta}</span>
         <span className="btn-arrow" aria-hidden="true">
           <span>↗</span>
@@ -208,6 +208,43 @@ export function DevCard({ p, lang }: { p: DevProject; lang: Lang }) {
         </LetterLight>
         <p className="type-body mt-3 max-w-[40ch] text-mid">{p.line}</p>
         <TryIt p={p} />
+      </div>
+    </article>
+  );
+}
+
+/** A side project on /dev, in the lab strip: a small frame, what it is, the
+    name, one line and the way in. The whole card opens the work. */
+export function DevLabCard({ p, lang }: { p: DevProject; lang: Lang }) {
+  const d = dict(lang).dev;
+  const href = target(p);
+  return (
+    <article
+      id={p.slug}
+      data-spill={p.spill ?? CORPUS}
+      aria-labelledby={`lab-${p.slug}`}
+      className="group relative min-w-0 scroll-mt-24"
+    >
+      {href && <RowHit href={href} />}
+      <div className="pointer-events-none relative">
+        <Screen
+          p={p}
+          lang={lang}
+          sizes="(min-width: 768px) 22vw, (min-width: 640px) 40vw, 70vw"
+          zone="16 / 10"
+          className="pointer-events-auto mx-auto w-[78%] md:mx-0 md:w-[84%]"
+        />
+        <MetaLight className="mt-6">
+          <p className="type-meta-sm text-mid" data-lit>
+            {status(p, d)}
+            {p.year && ` · ${p.year}`}
+          </p>
+        </MetaLight>
+        <LetterLight as="h4" id={`lab-${p.slug}`} className="type-lead set-title mt-2 text-hi">
+          {p.name}
+        </LetterLight>
+        <p className="type-body mt-2 max-w-[40ch] text-mid">{p.line}</p>
+        <TryIt p={p} small />
       </div>
     </article>
   );

@@ -67,14 +67,14 @@ export function LetterLight({
   className,
   id,
 }: {
-  as?: "h1" | "h2" | "h3" | "p";
+  as?: "h1" | "h2" | "h3" | "h4" | "p" | "span";
   children: string;
   className?: string;
   id?: string;
 }) {
   const ref = useRef<HTMLHeadingElement>(null);
   // every branch of the union takes the same ref and the same props; narrowing
-  // keeps JSX from having to reconcile four element types
+  // keeps JSX from having to reconcile five element types
   const Tag = as as "h2";
   const text = children;
 

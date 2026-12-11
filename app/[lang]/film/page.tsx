@@ -4,9 +4,10 @@ import { notFound } from "next/navigation";
 import { getAllFilms } from "@/lib/film";
 import { FilmRow } from "@/components/film-row";
 import { InquiryCta } from "@/components/inquiry-cta";
-import { LetterLight, MetaLight } from "@/components/letter-light";
+import { HeroButton, PageHero } from "@/components/page-hero";
+import { SectionHead } from "@/components/section-head";
 import { dict } from "@/dictionaries";
-import { alternates, isLang } from "@/lib/i18n";
+import { alternates, isLang, path } from "@/lib/i18n";
 
 export async function generateMetadata({ params }: { params: Promise<{ lang: string }> }): Promise<Metadata> {
   const { lang } = await params;
@@ -27,33 +28,22 @@ export default async function FilmPage({ params }: { params: Promise<{ lang: str
   const films = getAllFilms(lang);
 
   return (
-    <main className="pt-[12svh] md:pt-[15svh]">
-      <MetaLight className="mx-[var(--margin)]">
-        <p className="type-meta-sm text-low" data-lit>
-          {t.eyebrow}
-        </p>
-        <LetterLight as="h1" className="type-d1 mt-4 text-hi">
-          {t.h1}
-        </LetterLight>
-        <p className="type-meta mt-6 max-w-[52ch] text-mid" data-lit>
-          {t.lead}
-        </p>
-        {t.intro && (
-          <p className="type-body mt-8 max-w-[60ch] text-mid" data-selectable>
-            {t.intro}
-          </p>
-        )}
-      </MetaLight>
+    <main>
+      <PageHero
+        title={t.h1}
+        tags={[t.lead]}
+        body={t.intro || undefined}
+        actions={<HeroButton href={path(lang, "/inquiry?for=photo")} label={dict(lang).inquiry.ctaAction} />}
+      />
 
-      <section id="film" aria-label={t.sectionAria} className="relative mt-[7svh]">
-        <MetaLight className="mx-[var(--margin)] flex items-baseline justify-between border-b border-hairline pb-4">
-          <h2 className="type-meta-sm text-low" data-lit>
-            {t.sectionHead}
-          </h2>
-          <p className="type-meta-sm text-low" data-lit>
-            {t.selected}
-          </p>
-        </MetaLight>
+      <section id="film" aria-labelledby="film-head" className="relative mt-[var(--space-block)]">
+        <SectionHead
+          id="film-head"
+          head={t.sectionHead.split(" · ")[0]}
+          meta={[...t.sectionHead.split(" · ").slice(1), t.selected].join(" · ")}
+          lang={lang}
+          className="mx-[var(--margin)]"
+        />
         <div>
           {films.map((f, i) => (
             <FilmRow key={f.def.slug} film={f} index={i} lang={lang} />

@@ -106,7 +106,7 @@ export function GalleryWall({
     >
       <ExposureRail />
 
-      <SheetLight className="wall mt-[9svh]">
+      <SheetLight className="wall mt-[var(--space-block)]">
         <div ref={root}>{children}</div>
       </SheetLight>
 

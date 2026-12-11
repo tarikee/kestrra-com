@@ -4,6 +4,7 @@ import lastmod from "@/data/generated/lastmod.json";
 import { getSet } from "@/lib/work";
 import { imageFile, UNLISTED } from "@/lib/seo";
 import { path } from "@/lib/i18n";
+import { SERVICES } from "@/content/services";
 
 const dated: Record<string, string> = lastmod;
 
@@ -27,6 +28,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...page("/dev", 0.9),
     ...page("/film", 0.8),
     ...page("/inquiry", 0.9),
+    ...page("/services", 0.7),
+    ...SERVICES.map((s) => page(`/${s.id}`, 0.8)).flat(),
     ...page("/about", 0.6),
     ...page("/license", 0.3),
     // gallery and privacy are noindex: every gallery frame ranks on its set's

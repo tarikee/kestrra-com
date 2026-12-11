@@ -33,7 +33,7 @@ export function DevInfo({
           aria-expanded={open}
           aria-controls={id}
           onClick={() => setOpen((o) => !o)}
-          className="dev-info-toggle tap t-color pointer-events-auto text-low hover:text-hi"
+          className="dev-info-toggle dev-link tap pointer-events-auto"
         >
           <span data-lit>{d.info}</span>
           <span className="sr-only"> {fmt(d.infoAbout, { name })}</span>{" "}

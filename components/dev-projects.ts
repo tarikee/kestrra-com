@@ -3,8 +3,9 @@ import type { Lang } from "@/lib/i18n";
 
 /**
  * Development work — one entry per project. `/dev` renders every entry with
- * `show: true`, in this order; the home page takes the first three that are
- * also `flagship`. To add a project, add an entry.
+ * `show: true`, in this order, the `lab` ones small at the end; the home page
+ * takes the first three that are also `flagship`. To add a project, add an
+ * entry.
  *
  * Screenshots live in `public/dev/` as WebP: the first screen of the live
  * product at 1440 × 900, under about 150 KB. A terminal tool gets a real
@@ -57,6 +58,8 @@ export interface DevProject {
   spill?: string;
   /** a concept piece, not client work: the row and the card carry a "concept" label */
   concept?: boolean;
+  /** a side project: /dev lists it small, in the lab strip under the main work */
+  lab?: boolean;
   show: boolean;
   flagship: boolean;
 }
@@ -128,7 +131,7 @@ export const DEV_PROJECTS: DevProject[] = [
     hover: { kind: "scroll", src: "/dev/kestrra-com-page.webp", w: 1200, h: 5000 },
     // the one case of a site with its own photos, so it is shown
     show: true,
-    flagship: false,
+    flagship: true,
   },
   {
     slug: "aether",
@@ -147,8 +150,9 @@ export const DEV_PROJECTS: DevProject[] = [
       alt: "aether running full screen in a terminal: CPU, memory, GPU, disks, network, sensors and the process list.",
     },
     hover: { kind: "zoom", at: "28% 71%" },
+    lab: true,
     show: true,
-    flagship: true,
+    flagship: false,
   },
   {
     slug: "aether-studio",
@@ -159,6 +163,7 @@ export const DEV_PROJECTS: DevProject[] = [
     live: "https://studio-aether.kestrra.com",
     spill: "#484a6e",
     concept: true,
+    lab: true,
     image: {
       src: "/dev/aether-studio.webp",
       w: 1440,
@@ -172,7 +177,7 @@ export const DEV_PROJECTS: DevProject[] = [
   {
     slug: "lunasol",
     name: "LunaSol",
-    line: "A procedural roguelite arcade game: generated mazes, a shop and relics between runs. A university course project.",
+    line: "A procedural roguelite arcade game: generated mazes, a shop and relics between runs.",
     role: "one of three developers",
     stack: ["lua", "löve"],
     spill: "#5a4866",
@@ -185,6 +190,7 @@ export const DEV_PROJECTS: DevProject[] = [
       alt: "LunaSol's shop: a pixel-art cave with candlelit shelves under a hanging “The Shop” sign.",
     },
     hover: { kind: "swap", src: "/dev/lunasol.webp", w: 1440, h: 900 },
+    lab: true,
     show: true,
     flagship: false,
   },

@@ -37,6 +37,14 @@ const BUDGETS = {
   unsure: "not sure yet",
 } as const;
 
+const PHOTO_BUDGETS = {
+  p150: "under 150 €",
+  p500: "150–500 €",
+  p1500: "500–1,500 €",
+  po1500: "over 1,500 €",
+  unsure: "not sure yet",
+} as const;
+
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
 /** the address the Worker sends *as*. Must be on a Cloudflare Email Routing
@@ -63,7 +71,9 @@ export async function sendInquiry(
   const kindRaw = ((form.get("kind") as string) ?? "").trim();
   const site = clean(((form.get("site") as string) ?? "").trim());
   const budgetRaw = ((form.get("budget") as string) ?? "").trim();
-  const budget = Object.hasOwn(BUDGETS, budgetRaw) ? (budgetRaw as keyof typeof BUDGETS) : "";
+  // only a bracket that belongs to the chosen kind counts (a hidden choice can stay checked)
+  const brackets: Record<string, string> = kindRaw === "photo" ? PHOTO_BUDGETS : BUDGETS;
+  const budget = Object.hasOwn(brackets, budgetRaw) ? budgetRaw : "";
   const lang = form.get("lang") === "sr" ? "sr" : "en";
 
   const errors: InquiryState["errors"] = {};
@@ -85,7 +95,7 @@ export async function sendInquiry(
     when ? `When: ${when}` : null,
     place ? `Where: ${place}` : null,
     site ? `Current site: ${site}` : null,
-    budget ? `Budget: ${BUDGETS[budget]}` : null,
+    budget ? `Budget: ${brackets[budget]}` : null,
     "",
     message,
     "",
