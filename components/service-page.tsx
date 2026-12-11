@@ -61,7 +61,7 @@ function SectionImage({
     return (
       // eslint-disable-next-line @next/next/no-img-element
       <img
-        src={stillSrc(v)}
+        src={image.still ? `/video/${image.still}.webp` : stillSrc(v)}
         width={v.w}
         height={v.h}
         alt={alt}

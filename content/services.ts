@@ -10,7 +10,7 @@
  */
 
 /** a picture for a section: a dev screenshot by project slug, a frame of a set, or a client video's still */
-export type ServiceImage = { dev: string } | { set: string; n: number } | { video: string };
+export type ServiceImage = { dev: string } | { set: string; n: number } | { video: string; still?: string };
 
 export interface ServiceSection {
   head: string;
@@ -215,8 +215,8 @@ export const SERVICES: Service[] = [
             "plesne nastupe i šou programe",
             "kolekcije i kampanje brendova odeće",
           ],
-          image: { video: "bmw-motorrad-moto-sezona" },
-          alt: "Video produkcija u Beogradu: motocikli parkirani u dugim redovima na otvaranju moto sezone, iz videa za BMW Motorrad.",
+          image: { video: "bmw-motorrad-moto-sezona", still: "bmw-motorrad-stunt" },
+          alt: "Video produkcija u Beogradu: vožnja na zadnjem točku na otvaranju moto sezone, iz videa za BMW Motorrad.",
         },
         {
           head: "Od snimanja do boje",
@@ -277,8 +277,8 @@ export const SERVICES: Service[] = [
             "dance performances and shows",
             "clothing collections and brand campaigns",
           ],
-          image: { video: "bmw-motorrad-moto-sezona" },
-          alt: "Video production in Belgrade: motorcycles parked in long rows at the opening of the riding season, from the BMW Motorrad video.",
+          image: { video: "bmw-motorrad-moto-sezona", still: "bmw-motorrad-stunt" },
+          alt: "Video production in Belgrade: a stunt rider on the back wheel at the riding season opening, from the BMW Motorrad video.",
         },
         {
           head: "From shoot to color",

@@ -35,11 +35,11 @@ export const CLIENT_VIDEOS: ClientVideo[] = [
     ...LANDSCAPE,
     sr: {
       what: "Otvaranje moto sezone 2024",
-      alt: "Motocikli parkirani u dugim redovima na otvaranju moto sezone, kadar iz videa za BMW Motorrad.",
+      alt: "Motocikl BMW M na otvaranju moto sezone, kadar iz videa za BMW Motorrad.",
     },
     en: {
       what: "Opening of the 2024 riding season",
-      alt: "Motorcycles parked in long rows at the opening of the riding season, a frame from the BMW Motorrad video.",
+      alt: "A BMW M motorcycle at the riding season opening, a frame from the BMW Motorrad video.",
     },
   },
   {
