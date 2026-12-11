@@ -377,7 +377,7 @@ function Plate({
         ref={closeRef}
         type="button"
         onClick={onClose}
-        className="room-exit type-meta absolute left-[var(--margin)] top-6 z-40"
+        className="room-exit type-meta absolute left-[var(--edge)] top-6 z-40"
       >
         ← close
       </button>

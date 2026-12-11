@@ -70,6 +70,19 @@ export function packRows(images: WorkImage[]): LayoutRow[] {
     sum += ar(img);
     if (sum >= targetSum) flush(true);
   }
+  // a short trailing row (under half the target) joins the row before it,
+  // which is justified again, so the set never ends on a lone frame; after a
+  // panorama there is no row to join, so a landscape ending takes the width
+  const prev = rows[rows.length - 1];
+  if (current.length > 0 && sum < targetSum / 2) {
+    if (prev && !prev.full) {
+      rows.pop();
+      current = [...prev.frames.map((f) => f.img), ...current];
+      flush(true);
+    } else if (prev && sum >= 1) {
+      flush(true);
+    }
+  }
   flush(false);
   return rows;
 }

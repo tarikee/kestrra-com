@@ -18,6 +18,8 @@ export const SLUGS: Record<string, string> = {
   license: "licenca",
   services: "usluge",
   "website-maintenance": "odrzavanje-sajta",
+  "celebration-photographer": "fotograf-za-proslave-i-rodjendane",
+  "wedding-photographer": "fotograf-za-svadbe-i-vencanja",
 };
 
 const SR_TO_EN: Record<string, string> = Object.fromEntries(

@@ -62,7 +62,7 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
       {flagships.length > 0 && (
         <section id="development" aria-labelledby="development-head" className="mx-[var(--margin)]">
           <SectionHead id="development-head" head={home.devHead} meta={home.selectedWork} href="/dev" action={home.allDev} lang={lang} />
-          <div className="mt-14 grid grid-cols-1 gap-x-[2.5vw] gap-y-20 md:grid-cols-3">
+          <div className="mt-[var(--space-head)] grid grid-cols-1 gap-x-[2.5vw] gap-y-[var(--space-block)] md:grid-cols-3">
             {flagships.map((p) => (
               <DevCard key={p.slug} p={p} lang={lang} />
             ))}

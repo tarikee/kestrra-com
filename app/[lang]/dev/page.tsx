@@ -6,7 +6,7 @@ import { dict } from "@/dictionaries";
 import { alternates, isLang, path } from "@/lib/i18n";
 import { CraftSwitch } from "@/components/craft-switch";
 import { HeroButton, PageHero } from "@/components/page-hero";
-import { MetaLight } from "@/components/letter-light";
+import { SectionHead } from "@/components/section-head";
 import { PointerField } from "@/components/pointer-field";
 import { shownProjects } from "@/components/dev-projects";
 import { DevLabCard, DevRow } from "@/components/dev-work";
@@ -111,38 +111,25 @@ export default async function DevPage({ params }: { params: Promise<{ lang: stri
         />
       </PointerField>
 
-      <section id="projects" aria-labelledby="projects-head" className="mx-[var(--margin)] mt-[7svh] scroll-mt-24">
-        <MetaLight className="flex items-baseline justify-between border-b border-hairline pb-4">
-          <h2 id="projects-head" className="type-meta-sm text-low" data-lit>
-            {t.sectionHead}
-          </h2>
-          <p className="type-meta-sm text-low" data-lit>
-            {t.selected}
-          </p>
-        </MetaLight>
-        <div className="mt-14 flex flex-col gap-[9svh]">
+      <section id="projects" aria-labelledby="projects-head" className="mx-[var(--margin)] mt-[var(--space-block)] scroll-mt-24">
+        <SectionHead id="projects-head" head={t.selected.charAt(0).toUpperCase() + t.selected.slice(1)} lang={lang} />
+        <div className="mt-[var(--space-head)] flex flex-col gap-[var(--space-block)]">
           {main.map((p, i) => (
             <DevRow key={p.slug} p={p} index={i} lang={lang} />
           ))}
         </div>
-        {own.length > 0 && (
-          <section aria-labelledby="lab-head" className="lab-strip mt-[12svh]">
-            <MetaLight className="flex items-baseline justify-between gap-6 border-b border-hairline pb-4">
-              <h3 id="lab-head" className="type-meta-sm text-mid" data-lit>
-                {t.lab}
-              </h3>
-              <p className="type-meta-sm text-low" data-lit>
-                {t.ownTools}
-              </p>
-            </MetaLight>
-            <div className="mt-10 grid grid-cols-1 gap-x-[2.5vw] gap-y-14 sm:grid-cols-2 md:grid-cols-3">
-              {own.map((p) => (
-                <DevLabCard key={p.slug} p={p} lang={lang} />
-              ))}
-            </div>
-          </section>
-        )}
       </section>
+
+      {own.length > 0 && (
+        <section aria-labelledby="lab-head" className="lab-strip mx-[var(--margin)] mt-[var(--space-section)]">
+          <SectionHead id="lab-head" head={t.lab} meta={t.ownTools} lang={lang} />
+          <div className="mt-[var(--space-head)] grid grid-cols-1 gap-x-[2.5vw] gap-y-[var(--space-block)] sm:grid-cols-2 md:grid-cols-3">
+            {own.map((p) => (
+              <DevLabCard key={p.slug} p={p} lang={lang} />
+            ))}
+          </div>
+        </section>
+      )}
 
       {tidyRows(t.how.steps).length > 1 && (
         <SplitSection id="how-head" head={t.how.head}>

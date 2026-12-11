@@ -240,7 +240,7 @@ export function DevLabCard({ p, lang }: { p: DevProject; lang: Lang }) {
             {p.year && ` · ${p.year}`}
           </p>
         </MetaLight>
-        <LetterLight as="h4" id={`lab-${p.slug}`} className="type-lead set-title mt-2 text-hi">
+        <LetterLight as="h3" id={`lab-${p.slug}`} className="type-lead set-title mt-2 text-hi">
           {p.name}
         </LetterLight>
         <p className="type-body mt-2 max-w-[40ch] text-mid">{p.line}</p>

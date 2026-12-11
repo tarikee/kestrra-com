@@ -252,7 +252,7 @@ export function Sequence({
       {/* the one persistent way back — quiet, top left */}
       <a
         href={href("/sets")}
-        className="room-exit type-meta absolute left-[var(--margin)] top-6 z-40"
+        className="room-exit type-meta absolute left-[var(--edge)] top-6 z-40"
         onClick={(e) => {
           e.preventDefault();
           up(href("/sets"));
@@ -262,7 +262,7 @@ export function Sequence({
       </a>
 
       {phase === "threshold" && (
-        <div className="flex h-full flex-col items-center justify-center px-[var(--margin)] text-center">
+        <div className="flex h-full flex-col items-center justify-center px-[var(--edge)] text-center">
           <h1 className="type-d2 seq-develop text-hi">{set.def.title}</h1>
           {set.def.place && (
             <p className="type-meta seq-develop-late mt-6 text-mid">{set.def.place}</p>
@@ -281,7 +281,7 @@ export function Sequence({
 
       {(phase === "frames" || phase === "end") && current && (
         <>
-          <SheetLight className="absolute inset-0 flex items-center justify-center px-[var(--margin)] py-[7svh]">
+          <SheetLight className="absolute inset-0 flex items-center justify-center px-[var(--edge)] py-[7svh]">
             {/* the plate: mat, print, and the wall label under it, all one
                 column so the label always hangs off the print's own edges */}
             <div

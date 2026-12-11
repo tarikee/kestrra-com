@@ -87,8 +87,10 @@
   /* slow drift between worlds — derived from the scale, not ad-hoc */
   --spill-drift: calc(var(--duration-very-slow) * 3);
 
-  /* page margins */
-  --margin: clamp(1.25rem, 4vw, 5rem);
+  /* page margins: --edge is the screen edge, --margin also caps the
+     content at 1760px on very wide screens */
+  --edge: clamp(1.25rem, 4vw, 5rem);
+  --margin: max(var(--edge), (100vw - 1760px) / 2);
 }
 
 html {
@@ -586,7 +588,7 @@ body[data-plate] footer {
   outline-offset: 5px;
 }
 .wall {
-  padding-inline: var(--margin);
+  padding-inline: var(--edge);
   padding-bottom: 0;
 }
 @media (max-width: 767px) {
@@ -681,7 +683,7 @@ body[data-plate] footer {
   left: 0;
   bottom: 0;
   z-index: 30;
-  padding: 3.5rem var(--margin) 1.75rem;
+  padding: 3.5rem var(--edge) 1.75rem;
   max-width: min(72ch, 76vw);
   pointer-events: none;
   /* the slot sits over photographs, so it brings its own darkroom with it —
@@ -773,14 +775,14 @@ body[data-plate] footer {
   display: flex;
   align-items: center;
   justify-content: center;
-  padding-inline: var(--margin);
+  padding-inline: var(--edge);
   padding-block: 7svh;
 }
 .plate-step {
   position: absolute;
   top: 0;
   bottom: 0;
-  width: var(--margin);
+  width: var(--edge);
   min-width: 2.75rem;
   color: var(--color-low);
   opacity: 0;

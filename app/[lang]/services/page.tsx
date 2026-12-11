@@ -17,7 +17,7 @@ const T = {
       "Usluge Kestrra Studija iz Beograda: izrada sajtova i aplikacija, održavanje sajta, fotografija i color grading. Odvojeno ili zajedno, ponuda na upit.",
     h1: "Usluge",
     lead: "Sajtovi i aplikacije, fotografija i video. Odvojeno ili zajedno.",
-    groups: { web: "Sajtovi i softver", photo: "Foto i video" },
+    groups: { web: "Sajtovi i softver", photo: "Foto i video", private: "Privatno" },
     cta: "Ne vidite ono što vam treba? Pišite nam.",
   },
   en: {
@@ -26,7 +26,7 @@ const T = {
       "Services from Kestrra Studio in Belgrade: website and app development, website maintenance, photography and color grading. On their own or together.",
     h1: "Services",
     lead: "Websites and apps, photography and video. On their own or together.",
-    groups: { web: "Websites and software", photo: "Photo and video" },
+    groups: { web: "Websites and software", photo: "Photo and video", private: "Private" },
     cta: "Don't see what you need? Write to us.",
   },
 } as const;
@@ -93,7 +93,8 @@ export default async function ServicesPage({ params }: { params: Promise<{ lang:
           </>
         }
       />
-      {(["web", "photo"] as const).map((g, i) => (
+      {/* business groups first; the private group (celebrations, weddings) stays last and out of the hero links */}
+      {(["web", "photo", "private"] as const).map((g, i) => (
         <SplitSection
           key={g}
           id={`${g}-head`}

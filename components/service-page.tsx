@@ -29,6 +29,11 @@ const PAGE_NAMES: Record<string, { en: string; sr: string }> = {
 };
 
 function linkName(enPath: string, lang: Lang): string {
+  // a set links by its own title, e.g. "Svadba · dan"
+  if (enPath.startsWith("/sets/")) {
+    const set = getSet(enPath.slice("/sets/".length), lang);
+    if (set) return set.def.title;
+  }
   const s = serviceById(enPath.slice(1));
   return s ? s[lang].h1 : (PAGE_NAMES[enPath]?.[lang] ?? enPath);
 }

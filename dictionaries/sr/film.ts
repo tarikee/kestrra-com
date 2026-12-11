@@ -5,7 +5,7 @@ export const film: typeof En = {
   h1: "Color grading u Beogradu",
   lead: "Kolor korekcija muzičkih spotova",
   intro:
-    "Color grading u Beogradu: radimo kolor korekciju muzičkih spotova, a i sami snimamo i fotografišemo. Uz svaki spot ispod je log snimak pored gotovog grejda, da se vidi šta je urađeno.",
+    "Radimo kolor korekciju muzičkih spotova, a i sami snimamo i fotografišemo. Uz svaki spot ispod je log snimak pored gotovog grejda, da se vidi šta je urađeno.",
   sectionAria: "Muzički spotovi",
   sectionHead: "Muzički spotovi",
   selected: "izabrani radovi",
