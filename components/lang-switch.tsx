@@ -6,7 +6,8 @@ import { counterpart, langFromPath } from "@/lib/i18n";
 import { useDict } from "./lang";
 
 /** EN · SR. The other language is a plain link: a full page load, so
-    <html lang> follows. The query string is kept. */
+    <html lang> follows. The query string is kept. The choice is kept for
+    a year in the "lang" cookie, so the bare kestrra.com opens in it. */
 export function LangSwitch({ className = "" }: { className?: string }) {
   const pathname = usePathname();
   const t = useDict().common.lang;
@@ -22,6 +23,9 @@ export function LangSwitch({ className = "" }: { className?: string }) {
     <a
       href={href}
       hrefLang={code}
+      onClick={() => {
+        document.cookie = `lang=${code}; path=/; max-age=31536000; samesite=lax; secure`;
+      }}
       lang={code === "sr" ? "sr-Latn" : "en"}
       className="tap t-color text-mid hover:text-hi"
     >
