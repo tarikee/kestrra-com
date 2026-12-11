@@ -26,6 +26,8 @@ export const home = {
   "filmHead": "Film · music videos",
   "selectedWork": "selected work",
   "allFilm": "all film →",
+  "clientVideoHead": "Client video",
+  "allClientVideo": "video production →",
   "devHead": "Websites and software",
   "allDev": "all development →",
   "about": "About",

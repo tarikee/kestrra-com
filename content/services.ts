@@ -9,8 +9,8 @@
  * dropped before rendering, and a line left empty is hidden.
  */
 
-/** a picture for a section: a dev screenshot by project slug, or a frame of a set */
-export type ServiceImage = { dev: string } | { set: string; n: number };
+/** a picture for a section: a dev screenshot by project slug, a frame of a set, or a client video's still */
+export type ServiceImage = { dev: string } | { set: string; n: number } | { video: string };
 
 export interface ServiceSection {
   head: string;
@@ -50,6 +50,8 @@ export interface Service {
   inquiry: "web" | "photo" | "both";
   /** pages this one links to at the bottom (English paths) */
   related: string[];
+  /** the client videos (content/client-videos.ts) shown under the hero */
+  videos?: { en: string; sr: string };
   en: ServiceCopy;
   sr: ServiceCopy;
 }
@@ -87,8 +89,8 @@ export const SERVICES: Service[] = [
           body: ["Pošto snimamo i fotografije, nove slike za sajt ne morate da tražite na drugom mestu."],
           rows: [
             ["Care", "Osnove iznad: ažuriranja, bezbednost, rezervne kopije, praćenje dostupnosti i mesečni izveštaj."],
-            ["Care + izmene", "Sve iz Care, plus nekoliko sati izmena mesečno: tekstovi, slike, nova strana. [Tarik: koliko sati]"],
-            ["Care + sadržaj", "Sve gore navedeno, uz više sati izmena, nov sadržaj i fotografije. [Tarik: koliko sati i fotografija]"],
+            ["Care + izmene", "Sve iz Care, plus nekoliko sati izmena mesečno: tekstovi, slike, nova strana. Tačan broj sati ide u pisanu ponudu."],
+            ["Care + sadržaj", "Sve gore navedeno, uz više sati izmena, nov sadržaj i fotografije. Obim se dogovara u pisanoj ponudi."],
           ],
         },
         {
@@ -96,7 +98,7 @@ export const SERVICES: Service[] = [
           body: [
             "Nismo vezani za jednu tehnologiju ni za jedan hosting. Radimo na onome na čemu je vaš sajt, ili biramo ono što mu najviše odgovara.",
             "Radimo i sa WordPress-om, uključujući teme koje pišemo sami.",
-            "[Tarik: preuzimate li sajtove koje je radio neko drugi? Ako da, ovde ide: Preuzimamo i sajtove koje je radio neko drugi. Prvo ih pregledamo i kažemo šta treba popraviti.]",
+            "Preuzimamo i sajtove koje je radio neko drugi. Prvo ih pregledamo i kažemo šta treba popraviti.",
           ],
           image: { dev: "apartment-renovation-nyc" },
           alt: "Sajt na WordPress-u, sa temom koju smo sami napisali.",
@@ -114,12 +116,12 @@ export const SERVICES: Service[] = [
           "Koliko košta održavanje sajta?",
           "Zavisi od sajta i nivoa plana. Pošaljite adresu sajta i šta vam treba, i dobijate pismenu ponudu pre nego što se bilo šta dogovori.",
         ],
-        ["Da li održavate sajtove koje niste vi radili?", "[Tarik: da ili ne, i pod kojim uslovima]"],
-        ["Koliko brzo reagujete kad sajt ne radi?", "[Tarik: vreme odgovora koje možete da obećate]"],
-        ["Mogu li da otkažem plan?", "[Tarik: minimalan broj meseci i otkazni rok]"],
+        ["Da li održavate sajtove koje niste vi radili?", "Da. Prvo pregledamo sajt i kažemo šta treba popraviti, pa tek onda počinje mesečni plan."],
+        ["Koliko brzo reagujete kad sajt ne radi?", "U roku od 24 sata."],
+        ["Mogu li da otkažem plan?", "Da, u bilo kom trenutku, uz otkazni rok od mesec dana."],
         [
           "Da li dobijam pristup svom sajtu?",
-          "[Tarik: da li klijent zadržava domen, kod i pristupe]",
+          "Da. Domen, kod i svi pristupi su uvek vaši, i tokom plana i posle njega.",
         ],
       ],
       ctaQuestion: "Treba vam neko ko brine o sajtu?",
@@ -151,8 +153,8 @@ export const SERVICES: Service[] = [
           body: ["We shoot photos too, so new pictures for the site come from the same place."],
           rows: [
             ["Care", "The base above: updates, security, backups, uptime monitoring and a monthly report."],
-            ["Care + edits", "Everything in Care, plus a few hours of edits a month: text, images, a new page. [Tarik: how many hours]"],
-            ["Care + content", "Everything above, with more edit hours, new content and photos. [Tarik: how many hours and photos]"],
+            ["Care + edits", "Everything in Care, plus a few hours of edits a month: text, images, a new page. The exact hours go in the written offer."],
+            ["Care + content", "Everything above, with more edit hours, new content and photos. The scope is agreed in the written offer."],
           ],
         },
         {
@@ -160,7 +162,7 @@ export const SERVICES: Service[] = [
           body: [
             "We're not tied to one stack or one host. We work with whatever your site runs on, or pick what fits it best.",
             "We work with WordPress too, including themes we write ourselves.",
-            "[Tarik: do you take over sites someone else built? If yes: We also take over sites built by others. We look through them first and tell you what needs fixing.]",
+            "We also take over sites built by others. We look through them first and tell you what needs fixing.",
           ],
           image: { dev: "apartment-renovation-nyc" },
           alt: "A WordPress site running on a theme we wrote ourselves.",
@@ -178,12 +180,143 @@ export const SERVICES: Service[] = [
           "How much does website maintenance cost?",
           "It depends on the site and the plan. Send us the address and what you need, and you get a written quote before anything is agreed.",
         ],
-        ["Do you maintain sites you didn't build?", "[Tarik: yes or no, and on what terms]"],
-        ["How fast do you react when the site is down?", "[Tarik: a response time you can promise]"],
-        ["Can I cancel the plan?", "[Tarik: minimum months and notice period]"],
-        ["Do I keep access to my site?", "[Tarik: does the client keep the domain, code and logins]"],
+        ["Do you maintain sites you didn't build?", "Yes. We look through the site first and tell you what needs fixing, and only then does the monthly plan start."],
+        ["How fast do you react when the site is down?", "Within 24 hours."],
+        ["Can I cancel the plan?", "Yes, any time, with one month's notice."],
+        ["Do I keep access to my site?", "Yes. The domain, the code and every login are always yours, during the plan and after it."],
       ],
       ctaQuestion: "Need someone to look after your site?",
+    },
+  },
+  {
+    id: "video-production",
+    group: "photo",
+    inquiry: "photo",
+    related: ["/film", "/sets/urban-sport-fest", "/sets/dragons-mark", "/services"],
+    videos: { sr: "Video za klijente", en: "Client video" },
+    sr: {
+      title: "Video produkcija u Beogradu · promo video za brendove · Kestrra",
+      description:
+        "Video produkcija u Beogradu za brendove i firme: promo video za događaje, koncerte, sport i kolekcije, sa montažom i bojom. Kestrra Studio, cena na upit.",
+      h1: "Video produkcija u Beogradu",
+      lead: "Video produkcija u Beogradu za brendove i firme: snimamo i montiramo promo video za događaje, koncerte, sport i nove kolekcije.",
+      sub: "Kestrra Studio, Beograd. Snimamo i širom Srbije i Evrope. Cena na upit, uz pismenu ponudu pre dogovora.",
+      name: "Video produkcija",
+      hubLine: "Promo video za brendove i firme: događaji, koncerti, sport i kolekcije.",
+      sections: [
+        {
+          head: "Šta snimamo",
+          body: [
+            "Snimamo promo video za brendove, firme i organizatore događaja: od otvaranja moto sezone za BMW Motorrad do šoua kojim je otvoren prvi Red Bull Dance Your Style u Srbiji.",
+          ],
+          bullets: [
+            "događaje i festivale, sa sportom i takmičenjima",
+            "koncerte i najave koncerata",
+            "plesne nastupe i šou programe",
+            "kolekcije i kampanje brendova odeće",
+          ],
+          image: { video: "bmw-motorrad-moto-sezona" },
+          alt: "Video produkcija u Beogradu: motocikli parkirani u dugim redovima na otvaranju moto sezone, iz videa za BMW Motorrad.",
+        },
+        {
+          head: "Od snimanja do boje",
+          body: [
+            "Snimamo, montiramo i radimo boju sami, pa video ima jedan izgled od prvog do poslednjeg kadra. Kako radimo boju, vidi se na strani Color grading.",
+            "Od jednog snimanja mogu da nastanu različite verzije: vertikalna za Instagram, horizontalna za YouTube, ili dva reza iste kolekcije, kao za brend 24.",
+          ],
+        },
+        {
+          head: "Foto i video zajedno",
+          body: [
+            "Pošto snimamo i fotografije, sa istog događaja možete dobiti i video i fotografije.",
+            "Za Urban Sport Fest i za 2Hot4Stage radili smo oba. Setovi fotografija su povezani na dnu strane.",
+          ],
+        },
+        {
+          head: "Gde snimamo",
+          body: [
+            "Snimamo u Beogradu, širom Srbije i u Evropi. Radimo i za klijente van Srbije, kao što je Elite Restaurant & Club iz Ciriha.",
+            "Pošaljite šta snimate, datum, mesto i gde će video biti objavljen. Odgovor stiže što pre, sa pismenom ponudom pre nego što se bilo šta dogovori.",
+          ],
+        },
+      ],
+      faq: [
+        [
+          "Koliko košta video produkcija?",
+          "Zavisi od toga šta se snima, koliko snimanje traje i koliko verzija videa vam treba. Pošaljite šta vam treba i dobijate pismenu ponudu pre nego što se bilo šta dogovori.",
+        ],
+        ["Da li radite i montažu i boju?", "Da. Snimamo, montiramo i radimo boju sami, pa video stiže spreman za objavu."],
+        ["Da li snimate van Beograda?", "Da, snimamo širom Srbije i Evrope."],
+        ["Za koliko dana je video gotov?", "Gotov video stiže u roku od nedelju dana."],
+        ["Dolazite li sa više snimatelja?", "Da. Za veće događaje, na upit, dolazimo sa još jednim snimateljem."],
+        [
+          "Gde mogu da vidim još radova?",
+          "Svaki video iznad vodi do originalne objave na Instagramu ili YouTube-u. Muzički spotovi na kojima smo radili boju su na strani Color grading.",
+        ],
+      ],
+      ctaQuestion: "Spremate događaj, kolekciju ili kampanju?",
+    },
+    en: {
+      title: "Video production in Belgrade · brand promo video · Kestrra",
+      description:
+        "Video production in Belgrade for brands and companies: promo videos for events, concerts, sport and collections, edited and color graded. Kestrra Studio.",
+      h1: "Video production in Belgrade",
+      lead: "Video production in Belgrade for brands and companies: we shoot and edit promo videos for events, concerts, sport and new collections.",
+      sub: "Kestrra Studio, Belgrade. We also shoot across Serbia and Europe. Price on request, with a written quote before anything is booked.",
+      name: "Video production",
+      hubLine: "Promo video for brands and companies: events, concerts, sport and collections.",
+      sections: [
+        {
+          head: "What we shoot",
+          body: [
+            "We shoot promo videos for brands, companies and event organizers: from the opening of the riding season for BMW Motorrad to the showcase that opened the first Red Bull Dance Your Style in Serbia.",
+          ],
+          bullets: [
+            "events and festivals, with sport and competitions",
+            "concerts and concert promos",
+            "dance performances and shows",
+            "clothing collections and brand campaigns",
+          ],
+          image: { video: "bmw-motorrad-moto-sezona" },
+          alt: "Video production in Belgrade: motorcycles parked in long rows at the opening of the riding season, from the BMW Motorrad video.",
+        },
+        {
+          head: "From shoot to color",
+          body: [
+            "We shoot, edit and color grade in-house, so the video has one look from the first frame to the last. The Color grading page shows how we work on color.",
+            "One shoot can give you several versions: vertical for Instagram, horizontal for YouTube, or two cuts of the same collection, as we did for the 24 clothing brand.",
+          ],
+        },
+        {
+          head: "Photo and video together",
+          body: [
+            "We shoot photos too, so the same event can give you both the video and the photos.",
+            "For Urban Sport Fest and for 2Hot4Stage we did both. The photo sets are linked at the bottom of this page.",
+          ],
+        },
+        {
+          head: "Where we shoot",
+          body: [
+            "We shoot in Belgrade, across Serbia and in Europe. We also work for clients outside Serbia, such as Elite Restaurant & Club in Zürich.",
+            "Send us what you're shooting, the date, the place and where the video will be posted. We answer as soon as we can, with a written quote before anything is agreed.",
+          ],
+        },
+      ],
+      faq: [
+        [
+          "How much does video production cost?",
+          "It depends on what we shoot, how long the shoot runs and how many versions of the video you need. Send us what you need and you get a written quote before anything is agreed.",
+        ],
+        ["Do you edit and color grade too?", "Yes. We shoot, edit and color grade in-house, so the video arrives ready to post."],
+        ["Do you shoot outside Belgrade?", "Yes, we shoot across Serbia and Europe."],
+        ["How soon is the video ready?", "The finished video arrives within a week."],
+        ["Do you bring more than one camera operator?", "Yes. For bigger events, on request, we bring a second camera operator."],
+        [
+          "Where can I see more work?",
+          "Each video above opens the original post on Instagram or YouTube. The music videos we color graded are on the Color grading page.",
+        ],
+      ],
+      ctaQuestion: "Planning an event, a collection or a campaign?",
     },
   },
   {
@@ -242,7 +375,7 @@ export const SERVICES: Service[] = [
         {
           head: "Posle proslave",
           body: [
-            "Fotografije biramo i bojimo sami, da set izgleda kao celina, kao setovi na ovom sajtu. [Tarik: rok isporuke]",
+            "Fotografije biramo i bojimo sami, da set izgleda kao celina, kao setovi na ovom sajtu. Gotove fotografije stižu u roku od nedelju dana.",
             "Snimamo u Beogradu, a dolazimo i u druge gradove u Srbiji i Evropi.",
             "Pošaljite datum, mesto, okvirni broj gostiju i kakva je proslava. Odgovor stiže što pre, sa pismenom ponudom pre nego što se bilo šta dogovori.",
           ],
@@ -253,11 +386,11 @@ export const SERVICES: Service[] = [
           "Koliko košta fotograf za rođendan?",
           "Zavisi od trajanja proslave i mesta. Pošaljite datum, mesto i šta vam treba, i dobijate pismenu ponudu pre nego što se bilo šta dogovori.",
         ],
-        ["Koliko fotografija dobijam i kada?", "[Tarik: okvirni broj fotografija i rok isporuke]"],
-        ["Kako dobijam fotografije?", "[Tarik: online galerija, link za preuzimanje ili nešto drugo]"],
-        ["Da li snimate i video?", "[Tarik: da li uz proslave radite i video, i u kom obliku]"],
-        ["Da li dolazite i van Beograda?", "Da, snimamo širom Srbije i Evrope. [Tarik: da li se putni troškovi plaćaju posebno]"],
-        ["Koliko ranije treba da se javim?", "[Tarik: koliko unapred se termin rezerviše i da li se plaća avans]"],
+        ["Koliko fotografija dobijam i kada?", "Gotove fotografije dobijate u roku od nedelju dana. Broj ne ograničavamo unapred: zavisi od toga koliko proslava traje i šta se desi."],
+        ["Kako dobijam fotografije?", "U online galeriji, odakle ih preuzimate u punoj veličini i delite sa gostima."],
+        ["Da li snimate i video?", "Da, na upit: kratak film sa proslave, pored fotografija."],
+        ["Da li dolazite i van Beograda?", "Da, snimamo širom Srbije i Evrope. Putni troškovi van Beograda se plaćaju posebno."],
+        ["Koliko ranije treba da se javim?", "Što ranije, to bolje. Termin je rezervisan kada se uplati avans."],
         [
           "Gde mogu da vidim još fotografija?",
           "Diplomiranje i Koktel veče su povezani na dnu ove strane, a ostali setovi su na strani Fotografija.",
@@ -316,7 +449,7 @@ export const SERVICES: Service[] = [
         {
           head: "After the party",
           body: [
-            "We pick the photos and color them ourselves, so the set reads as a whole, like the sets on this site. [Tarik: delivery time]",
+            "We pick the photos and color them ourselves, so the set reads as a whole, like the sets on this site. The finished photos arrive within a week.",
             "We shoot in Belgrade, and travel to other cities in Serbia and Europe.",
             "Send us the date, the place and what kind of party it is. We answer as soon as we can, with a written quote before anything is agreed.",
           ],
@@ -327,11 +460,11 @@ export const SERVICES: Service[] = [
           "How much does a birthday photographer cost?",
           "It depends on how long the party runs and where. Send us the date, the place and what you need, and you get a written quote before anything is agreed.",
         ],
-        ["How many photos do I get, and when?", "[Tarik: rough number of photos and delivery time]"],
-        ["How do I get the photos?", "[Tarik: online gallery, download link or something else]"],
-        ["Do you shoot video too?", "[Tarik: do you do video for parties, and in what form]"],
-        ["Do you travel outside Belgrade?", "Yes, we shoot across Serbia and Europe. [Tarik: are travel costs charged separately]"],
-        ["How far ahead should I book?", "[Tarik: how far ahead a date is booked and whether there is a deposit]"],
+        ["How many photos do I get, and when?", "You get the finished photos within a week. We don't cap the number in advance: it depends on how long the party runs and what happens."],
+        ["How do I get the photos?", "In an online gallery, where you download them at full size and share them with your guests."],
+        ["Do you shoot video too?", "Yes, on request: a short film of the party, next to the photos."],
+        ["Do you travel outside Belgrade?", "Yes, we shoot across Serbia and Europe. Travel outside Belgrade is charged separately."],
+        ["How far ahead should I book?", "The sooner the better. The date is reserved once the deposit is paid."],
         [
           "Where can I see more photos?",
           "Graduation and Cocktail Night are linked at the bottom of this page, and the other sets are on the Photography page.",
@@ -407,11 +540,11 @@ export const SERVICES: Service[] = [
           "Koliko košta fotograf za svadbu?",
           "Zavisi od toga koliko dugo snimamo i gde. Pošaljite datum, mesto i plan dana, i dobijate pismenu ponudu pre nego što se bilo šta dogovori.",
         ],
-        ["Koliko fotografija dobijamo i kada?", "[Tarik: okvirni broj fotografija i rok isporuke]"],
-        ["Da li snimate i video svadbe?", "[Tarik: da li radite video svadbe, i u kom obliku]"],
-        ["Da li dolazite i van Beograda?", "Da, snimamo širom Srbije i Evrope. [Tarik: da li se putni troškovi plaćaju posebno]"],
-        ["Koliko ranije treba da rezervišemo?", "[Tarik: koliko unapred se datum rezerviše i da li se plaća avans]"],
-        ["Snimate li sami ili sa još jednim fotografom?", "[Tarik: jedan ili dva fotografa na svadbi]"],
+        ["Koliko fotografija dobijamo i kada?", "Gotove fotografije stižu u roku od nedelju dana, u online galeriji. Broj ne ograničavamo unapred: zavisi od toga koliko dan traje."],
+        ["Da li snimate i video svadbe?", "Da, na upit: kratak film sa svadbe, pored fotografija."],
+        ["Da li dolazite i van Beograda?", "Da, snimamo širom Srbije i Evrope. Putni troškovi van Beograda se plaćaju posebno."],
+        ["Koliko ranije treba da rezervišemo?", "Što ranije, posebno za vikende u sezoni venčanja. Datum je rezervisan kada se uplati avans."],
+        ["Snimate li sami ili sa još jednim fotografom?", "Obično snima jedan fotograf. Za veće svadbe, na upit, dolazimo i sa drugim fotografom."],
         [
           "Gde mogu da vidim još fotografija sa svadbi?",
           "Svadba · dan, Svadba · noć i Venčanje su povezani na dnu ove strane, a ostali setovi su na strani Fotografija.",
@@ -481,11 +614,11 @@ export const SERVICES: Service[] = [
           "How much does a wedding photographer cost?",
           "It depends on how long we shoot and where. Send us the date, the place and the plan of the day, and you get a written quote before anything is agreed.",
         ],
-        ["How many photos do we get, and when?", "[Tarik: rough number of photos and delivery time]"],
-        ["Do you shoot wedding video too?", "[Tarik: do you do wedding video, and in what form]"],
-        ["Do you travel outside Belgrade?", "Yes, we shoot across Serbia and Europe. [Tarik: are travel costs charged separately]"],
-        ["How far ahead should we book?", "[Tarik: how far ahead a date is booked and whether there is a deposit]"],
-        ["Do you shoot alone or with a second photographer?", "[Tarik: one or two photographers at a wedding]"],
+        ["How many photos do we get, and when?", "The finished photos arrive within a week, in an online gallery. We don't cap the number in advance: it depends on how long the day runs."],
+        ["Do you shoot wedding video too?", "Yes, on request: a short film of the wedding, next to the photos."],
+        ["Do you travel outside Belgrade?", "Yes, we shoot across Serbia and Europe. Travel outside Belgrade is charged separately."],
+        ["How far ahead should we book?", "The sooner the better, especially for weekends in wedding season. The date is reserved once the deposit is paid."],
+        ["Do you shoot alone or with a second photographer?", "Usually one photographer. For bigger weddings, on request, we bring a second photographer."],
         [
           "Where can I see more wedding photos?",
           "Wedding · Day, Wedding · Night and Engagement are linked at the bottom of this page, and the other sets are on the Photography page.",

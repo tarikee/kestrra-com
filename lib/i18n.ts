@@ -18,6 +18,7 @@ export const SLUGS: Record<string, string> = {
   license: "licenca",
   services: "usluge",
   "website-maintenance": "odrzavanje-sajta",
+  "video-production": "video-produkcija",
   "celebration-photographer": "fotograf-za-proslave-i-rodjendane",
   "wedding-photographer": "fotograf-za-svadbe-i-vencanja",
 };

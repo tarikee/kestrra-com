@@ -11,6 +11,10 @@ import { HeroButton, PageHero } from "@/components/page-hero";
 import { InquiryCta } from "@/components/inquiry-cta";
 import { Pic } from "@/components/pic";
 import { FaqList, SplitSection } from "@/components/split-section";
+import { SectionHead } from "@/components/section-head";
+import { VideoRows } from "@/components/client-videos";
+import { clientVideo, stillSrc, VIDEO_ROWS } from "@/content/client-videos";
+import { dict } from "@/dictionaries";
 
 /** drops the "[Tarik: …]" notes still waiting for answers; an empty line is hidden */
 const tidy = (v: string) => v.replace(/\s*\[Tarik:[^\]]*\]/g, "").trim();
@@ -51,6 +55,22 @@ function SectionImage({
   first: boolean;
   sizes?: string;
 }) {
+  if ("video" in image) {
+    const v = clientVideo(image.video);
+    if (!v) return null;
+    return (
+      // eslint-disable-next-line @next/next/no-img-element
+      <img
+        src={stillSrc(v)}
+        width={v.w}
+        height={v.h}
+        alt={alt}
+        loading={first ? "eager" : "lazy"}
+        decoding="async"
+        className="block h-auto w-full"
+      />
+    );
+  }
   if ("dev" in image) {
     const p = shownProjects(lang).find((x) => x.slug === image.dev);
     if (!p?.image) return null;
@@ -74,12 +94,12 @@ function SectionImage({
 }
 
 /** one section on the split: the head on the left, text and its picture on the right */
-function Section({ s, i, image, lang }: { s: ServiceSection; i: number; image: boolean; lang: Lang }) {
+function Section({ s, i, image, tight, lang }: { s: ServiceSection; i: number; image: boolean; tight: boolean; lang: Lang }) {
   const body = lines(s.body);
   const bullets = lines(s.bullets ?? []);
   const rows = (s.rows ?? []).map(([k, v]) => [k, tidy(v)] as const).filter(([, v]) => v !== "");
   return (
-    <SplitSection id={`section-${i}-head`} head={s.head} className={i === 0 ? "mt-[var(--space-block)]" : undefined}>
+    <SplitSection id={`section-${i}-head`} head={s.head} className={tight ? "mt-[var(--space-block)]" : undefined}>
       <div className="max-w-[60ch]">
         {body.map((b, bi) => (
           <p key={b} className={`type-body max-w-[60ch] text-mid [text-wrap:pretty] ${bi > 0 ? "mt-4" : ""}`} data-selectable>
@@ -192,8 +212,21 @@ export function servicePage(id: string) {
           }
         />
 
+        {/* the work first: every client video, each opening its own post */}
+        {svc!.videos && (
+          <section aria-labelledby="videos-head" className="mx-[var(--margin)] mt-[var(--space-block)]">
+            <SectionHead
+              id="videos-head"
+              head={svc!.videos[lang]}
+              meta={[dict(lang).home.selectedWork, dict(lang).home.years].join(" · ")}
+              lang={lang}
+            />
+            <VideoRows rows={VIDEO_ROWS} lang={lang} className="mt-[var(--space-head)]" />
+          </section>
+        )}
+
         {t.sections.map((s, i) => (
-          <Section key={s.head} s={s} i={i} image={s !== hero} lang={lang} />
+          <Section key={s.head} s={s} i={i} image={s !== hero} tight={i === 0 && !svc!.videos} lang={lang} />
         ))}
 
         {faq.length > 0 && (

@@ -6,6 +6,7 @@ import { Pic } from "./pic";
 import { useDict } from "./lang";
 import { fmt } from "@/lib/i18n";
 import { useSwipe } from "./frame-steps";
+import { Link } from "next-view-transitions";
 
 /** what one frame needs to be drawn — nothing more crosses to the client */
 export type WindowFrame = Pick<
@@ -41,6 +42,8 @@ export function FrameWindow({
   priority = false,
   vtPrefix,
   auto = true,
+  href,
+  label,
   className = "",
 }: {
   frames: WindowFrame[];
@@ -54,6 +57,9 @@ export function FrameWindow({
   vtPrefix: string;
   /** turn on its own; off, it moves only by the arrows */
   auto?: boolean;
+  /** when given, the photo itself opens this page (the arrows stay outside it) */
+  href?: string;
+  label?: string;
   className?: string;
 }) {
   const t = useDict().sets;
@@ -123,7 +129,7 @@ export function FrameWindow({
   }, [s.at, n]);
 
   const byHand = (d: number) => (e: React.MouseEvent) => {
-    // the arrows live inside the row's link: they must never open the set
+    // the arrows sit next to the photo link: they must never open the set
     e.preventDefault();
     e.stopPropagation();
     lead.current = PERIOD;
@@ -142,8 +148,18 @@ export function FrameWindow({
     if (n > 1) step(d);
   });
 
+  const wrap = (el: React.ReactNode) =>
+    href ? (
+      <Link href={href} aria-label={label} className="block">
+        {el}
+      </Link>
+    ) : (
+      el
+    );
+
   return (
     <div className="w-full">
+      {wrap(
       <div
         ref={ref}
         {...swipe}
@@ -177,6 +193,7 @@ export function FrameWindow({
           );
         })}
       </div>
+      )}
 
       {n > 1 && (
         <div

@@ -16,6 +16,8 @@ import { SocialLink } from "@/components/social";
 import { Clients } from "@/components/clients";
 import { getAllFilms } from "@/lib/film";
 import { FilmCard, FilmFeature } from "@/components/film-row";
+import { VideoRows } from "@/components/client-videos";
+import { HOME_VIDEOS } from "@/content/client-videos";
 
 /** the home page's selection: commissioned client work first, then personal
     sets. The full index lives on /sets. */
@@ -110,6 +112,19 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
           )}
         </section>
       )}
+
+      {/* work for brands next to the film: four from the video production page */}
+      <section id="client-video" aria-labelledby="client-video-head" className="mx-[var(--margin)] mt-[var(--space-section)]">
+        <SectionHead
+          id="client-video-head"
+          head={home.clientVideoHead}
+          meta={home.selectedWork}
+          href="/video-production"
+          action={home.allClientVideo}
+          lang={lang}
+        />
+        <VideoRows rows={[HOME_VIDEOS]} lang={lang} className="mt-[var(--space-head)]" />
+      </section>
 
       <SplitSection id="about-head" head={home.about}>
         <div className="grid gap-y-10 md:grid-cols-8 md:gap-x-[2.5vw]">

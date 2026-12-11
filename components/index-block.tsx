@@ -195,6 +195,8 @@ export function IndexBlock({ set, index, lang }: { set: WorkSet; index: number; 
   const nn = String(index + 1).padStart(2, "0");
   const right = index % 2 === 0; // focal side alternates; 01 sits right
   const meta = [def.discipline, def.when, plural(lang, set.images.length, ui.frameForms)].join(" · ");
+  const href = path(lang, `/sets/${def.slug}`);
+  const openLabel = fmt(ui.openSetLabel, { title: def.title, meta });
 
   if (def.mode === "sequence") return <ThresholdBlock set={set} lang={lang} />;
 
@@ -235,12 +237,7 @@ export function IndexBlock({ set, index, lang }: { set: WorkSet; index: number; 
   };
 
   return (
-    <Link
-      href={path(lang, `/sets/${def.slug}`)}
-      data-spill={spill}
-      className="group relative block focus-visible:outline-none"
-      aria-label={fmt(ui.openSetLabel, { title: def.title, meta })}
-    >
+    <div data-spill={spill} className="group relative block">
       {/* clip, not hidden — frames may bleed off the page edge without ever
           opening a horizontal scrollbar, and sticky still works */}
       <PointerField className="relative overflow-x-clip md:h-[calc(var(--stage)*1.72)]">
@@ -294,19 +291,23 @@ export function IndexBlock({ set, index, lang }: { set: WorkSet; index: number; 
                     priority={index === 0}
                     vtPrefix={`frame-${def.slug}`}
                     auto={false}
-                    className="transition-[filter] duration-[var(--duration-slow)] ease-[var(--ease-smooth-out)] group-hover:[filter:drop-shadow(0_0_60px_rgb(255_255_255/0.10))]"
+                    href={href}
+                    label={openLabel}
+                    className="transition-[filter] duration-[var(--duration-slow)] ease-[var(--ease-smooth-out)] hover:[filter:drop-shadow(0_0_60px_rgb(255_255_255/0.10))]"
                   />
                 </div>
               ) : (
-                <Pic
-                  img={focal}
-                  sizes="(min-width: 768px) 64vw, calc(100vw - 2.5rem)"
-                  priority={index === 0}
-                  placeholder={index < 2 ? "thumbhash" : "dominant"}
-                  className="mx-auto transition-[filter] duration-[var(--duration-slow)] ease-[var(--ease-smooth-out)] group-hover:[filter:drop-shadow(0_0_60px_rgb(255_255_255/0.10))] md:pointer-events-auto"
-                  maxH="calc(var(--stage) * 0.84)"
-                  vtName={`frame-${def.slug}-${focal.id}`}
-                />
+                <Link href={href} aria-label={openLabel} className="block md:pointer-events-auto">
+                  <Pic
+                    img={focal}
+                    sizes="(min-width: 768px) 64vw, calc(100vw - 2.5rem)"
+                    priority={index === 0}
+                    placeholder={index < 2 ? "thumbhash" : "dominant"}
+                    className="mx-auto transition-[filter] duration-[var(--duration-slow)] ease-[var(--ease-smooth-out)] hover:[filter:drop-shadow(0_0_60px_rgb(255_255_255/0.10))]"
+                    maxH="calc(var(--stage) * 0.84)"
+                    vtName={`frame-${def.slug}-${focal.id}`}
+                  />
+                </Link>
               )}
             </div>
 
@@ -352,18 +353,18 @@ export function IndexBlock({ set, index, lang }: { set: WorkSet; index: number; 
                 </p>
               )}
               <PaletteStrip colors={palette} className="mt-7" lang={lang} />
-              {/* the whole block is the link; this is its button, lit with the block */}
-              <span className="btn btn-sm btn-row mt-9">
+              {/* only the photo and this button open the set; each lights on its own hover */}
+              <Link href={href} aria-label={openLabel} className="btn btn-sm mt-9 md:pointer-events-auto">
                 <span className="btn-label">{ui.openSet}</span>
                 <span className="btn-arrow" aria-hidden="true">
                   <span>→</span>
                 </span>
-              </span>
+              </Link>
             </MetaLight>
           </div>
         </div>
       </PointerField>
-    </Link>
+    </div>
   );
 }
 
@@ -379,6 +380,8 @@ export function IndexBlock({ set, index, lang }: { set: WorkSet; index: number; 
 function ThresholdBlock({ set, lang }: { set: WorkSet; lang: Lang }) {
   const ui = dict(lang).sets;
   const { def, cover, palette, spill } = set;
+  const href = path(lang, `/sets/${def.slug}`);
+  const enterLabel = fmt(ui.enterSequence, { title: def.title, frames: plural(lang, set.images.length, ui.frameForms) });
 
   // nearer prints are larger, sharper and quicker under the pointer; the
   // further a print sits from the middle, the darker it is
@@ -397,12 +400,7 @@ function ThresholdBlock({ set, lang }: { set: WorkSet; lang: Lang }) {
   const prints = behind.map((_, i) => pool[Math.floor((i * pool.length) / behind.length)]);
 
   return (
-    <Link
-      href={path(lang, `/sets/${def.slug}`)}
-      data-spill={spill}
-      className="group relative block focus-visible:outline-none"
-      aria-label={fmt(ui.enterSequence, { title: def.title, frames: plural(lang, set.images.length, ui.frameForms) })}
-    >
+    <div data-spill={spill} className="group relative block">
       <PointerField className="relative overflow-x-clip">
         <SetLight palette={palette} right={false} />
         <Snowfall />
@@ -479,7 +477,12 @@ function ThresholdBlock({ set, lang }: { set: WorkSet; lang: Lang }) {
             </div>
 
             <div className="develop-on-view mt-9">
-              <div className="print print-lead" style={{ "--tilt": "-1.4deg", "--depth": 1 } as React.CSSProperties}>
+              <Link
+                href={href}
+                aria-label={enterLabel}
+                className="print print-lead block"
+                style={{ "--tilt": "-1.4deg", "--depth": 1 } as React.CSSProperties}
+              >
                 <Pic
                   img={cover}
                   sizes="(min-width: 768px) 400px, 76vw"
@@ -487,22 +490,22 @@ function ThresholdBlock({ set, lang }: { set: WorkSet; lang: Lang }) {
                   placeholder="dominant"
                   vtName={`frame-${def.slug}-${cover.id}`}
                 />
-              </div>
+              </Link>
             </div>
             <LetterLight className="type-d3 set-title mt-10 text-hi">{def.title}</LetterLight>
             <p className="type-meta mt-3 text-value" data-lit>
               {fmt(ui.sequenceMeta, { frames: plural(lang, set.images.length, ui.frameForms), when: def.when })}
             </p>
             <p className="type-body mx-auto mt-5 max-w-[34ch] text-mid">{def.blurb}</p>
-            <span className="btn btn-sm btn-row mt-10">
+            <Link href={href} aria-label={enterLabel} className="btn btn-sm mt-10">
               <span className="btn-label">{ui.openSet}</span>
               <span className="btn-arrow" aria-hidden="true">
                 <span>→</span>
               </span>
-            </span>
+            </Link>
           </MetaLight>
         </div>
       </PointerField>
-    </Link>
+    </div>
   );
 }

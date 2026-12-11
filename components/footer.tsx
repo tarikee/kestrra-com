@@ -33,6 +33,7 @@ const COLUMNS: {
       { href: "/sets", en: "Sets", sr: "Setovi" },
       { href: "/gallery", en: "Gallery", sr: "Galerija" },
       { href: "/film", en: "Color grading", sr: "Color grading" },
+      { href: "/video-production", en: "Video production", sr: "Video produkcija" },
     ],
   },
   {

@@ -28,6 +28,8 @@ export const home: typeof En = {
   "filmHead": "Video · spotovi",
   "selectedWork": "izabrani radovi",
   "allFilm": "svi video radovi →",
+  "clientVideoHead": "Video za klijente",
+  "allClientVideo": "video produkcija →",
   "devHead": "Sajtovi i softver",
   "allDev": "svi projekti →",
   "about": "O nama",

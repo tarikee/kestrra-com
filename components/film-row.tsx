@@ -143,7 +143,7 @@ export function FilmFeature({ film, lang }: { film: Film; lang: Lang }) {
               still={film.stills[0]}
               name={film.name}
               sizes="(min-width: 768px) 64vw, calc(100vw - 2.5rem)"
-              className="transition-[filter] duration-[var(--duration-slow)] ease-[var(--ease-smooth-out)] group-hover:[filter:drop-shadow(0_0_60px_rgb(255_255_255/0.10))]"
+              className="transition-[filter] duration-[var(--duration-slow)] ease-[var(--ease-smooth-out)] hover:[filter:drop-shadow(0_0_60px_rgb(255_255_255/0.10))]"
             />
             <CompareLabels className="mt-3" />
           </div>
@@ -158,14 +158,11 @@ export function FilmFeature({ film, lang }: { film: Film; lang: Lang }) {
             </LetterLight>
             <FilmSlip film={film} lang={lang} />
             <PaletteStrip colors={palette} className="mt-7" />
-            <Link
-              href={path(lang, `/film#${def.slug}`)}
-              className="type-meta-sm -mb-2 mt-7 flex items-center gap-2 py-2 text-low transition-colors duration-[var(--duration-fast)] hover:text-hi group-hover:text-hi"
-              data-lit
-            >
-              {dict(lang).film.openVideo}
-              <span className="inline-block transition-transform duration-[var(--duration-fast)] ease-[var(--ease-smooth-out)] group-hover:translate-x-1">
-                →
+            {/* a real button, lit only on its own hover (the compare slider is not a link) */}
+            <Link href={path(lang, `/film#${def.slug}`)} className="btn btn-sm mt-7">
+              <span className="btn-label">{dict(lang).film.openVideo}</span>
+              <span className="btn-arrow" aria-hidden="true">
+                <span>→</span>
               </span>
             </Link>
           </MetaLight>
