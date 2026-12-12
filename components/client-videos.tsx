@@ -1,5 +1,6 @@
 import { LetterLight, MetaLight } from "@/components/letter-light";
-import { stillSrc, type ClientVideo } from "@/content/client-videos";
+import { VideoLoop } from "@/components/video-loop";
+import { loopSrc, stillSrc, type ClientVideo } from "@/content/client-videos";
 import type { Lang } from "@/lib/i18n";
 
 const NEW_TAB = { en: "opens in a new tab", sr: "otvara se u novoj kartici" } as const;
@@ -9,23 +10,17 @@ const platform = (url: string) => (url.includes("youtube.com") ? "YouTube" : "In
 /**
  * One client video: the still whole, at its own shape, then the year and
  * where it plays, the client and what it was. The whole card opens the
- * original post in a new tab; the still takes the light like the stills
+ * original post in a new tab. Over the still a short muted loop plays
+ * while the card is on screen; the still takes the light like the stills
  * on the film cards.
  */
 function VideoCard({ v, lang, first }: { v: ClientVideo; lang: Lang; first: boolean }) {
   const client = lang === "en" && v.clientEn ? v.clientEn : v.client;
   return (
     <a href={v.url} target="_blank" rel="noopener noreferrer" className="group block min-w-0 focus-visible:outline-none">
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img
-        src={stillSrc(v)}
-        width={v.w}
-        height={v.h}
-        alt={v[lang].alt}
-        loading={first ? "eager" : "lazy"}
-        decoding="async"
-        className="block h-auto w-full bg-black transition-[filter] duration-[var(--duration-slow)] ease-[var(--ease-smooth-out)] group-hover:[filter:drop-shadow(0_0_40px_rgb(255_255_255/0.12))] group-focus-visible:[filter:drop-shadow(0_0_40px_rgb(255_255_255/0.12))]"
-      />
+      <div className="transition-[filter] duration-[var(--duration-slow)] ease-[var(--ease-smooth-out)] group-hover:[filter:drop-shadow(0_0_40px_rgb(255_255_255/0.12))] group-focus-visible:[filter:drop-shadow(0_0_40px_rgb(255_255_255/0.12))]">
+        <VideoLoop still={stillSrc(v)} loop={loopSrc(v)} w={v.w} h={v.h} alt={v[lang].alt} eager={first} />
+      </div>
       <MetaLight className="mt-4">
         <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
           <span className="type-meta-sm text-value" data-lit>

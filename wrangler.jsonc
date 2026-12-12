@@ -1,7 +1,7 @@
 {
   "$schema": "./node_modules/wrangler/config-schema.json",
   "name": "kestrra-com",
-  "main": ".open-next/worker.js",
+  "main": "cf-worker.js",
   // the newest date this wrangler's workerd supports; "today" is a day ahead
   // of the binary and refuses to boot locally
   "compatibility_date": "2026-08-11",
@@ -9,10 +9,12 @@
 
   // The 139 prerendered pages and every image derivative are served straight
   // from static assets — free, unmetered, and never touched by the Worker.
-  // Only the inquiry action costs a request.
+  // Only the inquiry action costs a request, and the /video/ loops, which
+  // go through cf-worker.js so Safari gets the byte ranges it asks for.
   "assets": {
     "directory": ".open-next/assets",
-    "binding": "ASSETS"
+    "binding": "ASSETS",
+    "run_worker_first": ["/video/*"]
   },
 
   // ⚠️ Two hostnames, both exact. NEVER a wildcard.

@@ -1,6 +1,7 @@
 /**
  * Videos made for clients. The files stay on the clients' own posts: each
- * card shows a still from public/video/ and opens the original in a new tab.
+ * card shows a still and a short loop from public/video/ and opens the
+ * original in a new tab.
  *
  * VIDEO_ROWS is the order on the video production page, HOME_VIDEOS the
  * strip on the home page.
@@ -35,11 +36,11 @@ export const CLIENT_VIDEOS: ClientVideo[] = [
     ...LANDSCAPE,
     sr: {
       what: "Otvaranje moto sezone 2024",
-      alt: "Motocikl BMW M na otvaranju moto sezone, kadar iz videa za BMW Motorrad.",
+      alt: "Gošća u kožnoj jakni na otvaranju moto sezone, kadar iz videa za BMW Motorrad.",
     },
     en: {
       what: "Opening of the 2024 riding season",
-      alt: "A BMW M motorcycle at the riding season opening, a frame from the BMW Motorrad video.",
+      alt: "A guest in a leather jacket at the riding season opening, a frame from the BMW Motorrad video.",
     },
   },
   {
@@ -52,11 +53,11 @@ export const CLIENT_VIDEOS: ClientVideo[] = [
     h: 718,
     sr: {
       what: "Urban Sport Fest, breaking",
-      alt: "Breaking na Urban Sport Festu: plesači na podu sa crno-belim pločicama, publika uz zid.",
+      alt: "Naslovna karta Urban Sport Festa 2026 sa natpisom #BEACTIVE, na plavoj pozadini.",
     },
     en: {
       what: "Urban Sport Fest, breaking",
-      alt: "Breaking at Urban Sport Fest: dancers on a black-and-white checkered floor, the crowd along the wall.",
+      alt: "The Urban Sport Fest 2026 title card with #BEACTIVE, on a blue background.",
     },
   },
   {
@@ -67,11 +68,11 @@ export const CLIENT_VIDEOS: ClientVideo[] = [
     ...VERTICAL,
     sr: {
       what: "Šou na otvaranju Red Bull Dance Your Style",
-      alt: "Plesači 2Hot4Stage u ljubičastim jaknama usred nastupa na Red Bull Dance Your Style.",
+      alt: "Plesač 2Hot4Stage na Red Bull Dance Your Style, isti pokret tri puta jedan iznad drugog.",
     },
     en: {
       what: "Opening showcase, Red Bull Dance Your Style",
-      alt: "2Hot4Stage dancers in purple jackets mid-routine at Red Bull Dance Your Style.",
+      alt: "A 2Hot4Stage dancer at Red Bull Dance Your Style, the same move stacked three times.",
     },
   },
   {
@@ -82,11 +83,11 @@ export const CLIENT_VIDEOS: ClientVideo[] = [
     ...VERTICAL,
     sr: {
       what: "Ceca u Kongresshausu, najava koncerta",
-      alt: "Ceca na sceni pod reflektorima, ispod natpis koncerta 9. maja u Kongresshaus Zürich, iz videa za Elite Restaurant & Club.",
+      alt: "Ruke basiste na žicama, ispod natpis koncerta 9. maja u Kongresshaus Zürich, iz videa za Elite Restaurant & Club.",
     },
     en: {
       what: "Ceca at Kongresshaus, concert promo",
-      alt: "Ceca on stage under the spotlights, the concert date and Kongresshaus Zürich written below, from the Elite Restaurant & Club video.",
+      alt: "A bass player's hands on the strings, the 9 May Kongresshaus Zürich concert written below, from the Elite Restaurant & Club video.",
     },
   },
   {
@@ -97,11 +98,11 @@ export const CLIENT_VIDEOS: ClientVideo[] = [
     ...VERTICAL,
     sr: {
       what: "„It's time. Show up.“, najava upisa",
-      alt: "Plesač u senci na ulici, noću, iz videa za upis u 2Hot4Stage.",
+      alt: "Plesač u skoku ispred staklenih vrata, noću, iz videa za upis u 2Hot4Stage.",
     },
     en: {
       what: "“It's time. Show up.”, enrollment promo",
-      alt: "A dancer in shadow on a street at night, from the 2Hot4Stage enrollment video.",
+      alt: "A dancer mid-jump by a glass door at night, from the 2Hot4Stage enrollment video.",
     },
   },
   {
@@ -112,11 +113,11 @@ export const CLIENT_VIDEOS: ClientVideo[] = [
     ...VERTICAL,
     sr: {
       what: "Ceca u Kongresshausu, dan pre koncerta",
-      alt: "Ceca peva pod crvenim svetlima, ispod natpis koncerta u Kongresshaus Zürich.",
+      alt: "Ceca peva pod ružičastim svetlom, ispod natpis koncerta u Kongresshaus Zürich.",
     },
     en: {
       what: "Ceca at Kongresshaus, the day before",
-      alt: "Ceca singing under red lights, the Kongresshaus Zürich concert written below.",
+      alt: "Ceca singing under pink light, the Kongresshaus Zürich concert written below.",
     },
   },
   {
@@ -142,11 +143,11 @@ export const CLIENT_VIDEOS: ClientVideo[] = [
     ...VERTICAL_SMALL,
     sr: {
       what: "Brend odeće, kolekcija Cypher Cat",
-      alt: "Devojka u zelenoj majici iz kolekcije Cypher Cat, na plavoj pozadini.",
+      alt: "Devojka tamne kose gleda preko ramena, u polumraku, iz videa za Cypher Cat.",
     },
     en: {
       what: "Clothing brand, Cypher Cat collection",
-      alt: "A woman in a green tee from the Cypher Cat collection, against a blue background.",
+      alt: "A dark-haired woman looking over her shoulder in low light, from the Cypher Cat video.",
     },
   },
   {
@@ -157,11 +158,11 @@ export const CLIENT_VIDEOS: ClientVideo[] = [
     ...VERTICAL_SMALL,
     sr: {
       what: "Brend odeće, nova kolekcija u dve verzije",
-      alt: "Crni top sa crvenim vezom zmaja i kineskim znakovima, iz nove kolekcije brenda 24.",
+      alt: "Dvoje u odeći nove kolekcije brenda 24 hodaju kroz garažu, iza njih svetleći zmaj.",
     },
     en: {
       what: "Clothing brand, new collection in two cuts",
-      alt: "A black top with a red embroidered dragon and Chinese characters, from the new 24 collection.",
+      alt: "Two people in the new 24 collection walking through a garage, a lit dragon behind them.",
     },
   },
 ];
@@ -184,3 +185,5 @@ export const VIDEO_ROWS: ClientVideo[][] = [
 export const HOME_VIDEOS: ClientVideo[] = ["bmw-motorrad-moto-sezona", "oks-urban-sport-fest", "2hot4stage-red-bull-dys", "elite-ceca-1"].map(bySlug);
 
 export const stillSrc = (v: ClientVideo) => `/video/${v.slug}.webp`;
+/** four muted seconds from the video, looped on the card */
+export const loopSrc = (v: ClientVideo) => `/video/${v.slug}-loop.mp4`;

@@ -215,8 +215,8 @@ export const SERVICES: Service[] = [
             "plesne nastupe i šou programe",
             "kolekcije i kampanje brendova odeće",
           ],
-          image: { video: "bmw-motorrad-moto-sezona", still: "bmw-motorrad-stunt" },
-          alt: "Video produkcija u Beogradu: vožnja na zadnjem točku na otvaranju moto sezone, iz videa za BMW Motorrad.",
+          image: { video: "bmw-motorrad-moto-sezona", still: "bmw-motorrad-aerial" },
+          alt: "Video produkcija u Beogradu: snimak iz drona, otvaranje moto sezone ispred salona, iz videa za BMW Motorrad.",
         },
         {
           head: "Od snimanja do boje",
@@ -277,8 +277,8 @@ export const SERVICES: Service[] = [
             "dance performances and shows",
             "clothing collections and brand campaigns",
           ],
-          image: { video: "bmw-motorrad-moto-sezona", still: "bmw-motorrad-stunt" },
-          alt: "Video production in Belgrade: a stunt rider on the back wheel at the riding season opening, from the BMW Motorrad video.",
+          image: { video: "bmw-motorrad-moto-sezona", still: "bmw-motorrad-aerial" },
+          alt: "Video production in Belgrade: a drone shot of the riding season opening outside the showroom, from the BMW Motorrad video.",
         },
         {
           head: "From shoot to color",
