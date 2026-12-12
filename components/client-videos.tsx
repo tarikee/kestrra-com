@@ -10,9 +10,9 @@ const platform = (url: string) => (url.includes("youtube.com") ? "YouTube" : "In
 /**
  * One client video: the still whole, at its own shape, then the year and
  * where it plays, the client and what it was. The whole card opens the
- * original post in a new tab. Over the still a short muted loop plays
- * while the card is on screen; the still takes the light like the stills
- * on the film cards.
+ * original post in a new tab. A play box marks the still as video; a
+ * short muted loop plays over it on hover, or on a phone while the card is
+ * on screen. The still takes the light like the stills on the film cards.
  */
 function VideoCard({ v, lang, first }: { v: ClientVideo; lang: Lang; first: boolean }) {
   const client = lang === "en" && v.clientEn ? v.clientEn : v.client;
@@ -24,7 +24,7 @@ function VideoCard({ v, lang, first }: { v: ClientVideo; lang: Lang; first: bool
       <MetaLight className="mt-4">
         <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
           <span className="type-meta-sm text-value" data-lit>
-            {v.year}
+            {v.year} · {v.len}
           </span>
           <span className="type-meta-sm whitespace-nowrap text-mid group-hover:text-hi" data-lit>
             {platform(v.url)} ↗<span className="sr-only"> ({NEW_TAB[lang]})</span>

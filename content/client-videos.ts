@@ -13,6 +13,8 @@ export interface ClientVideo {
   /** the client's name in English, when it differs */
   clientEn?: string;
   year: number;
+  /** the video's length, as its post shows it */
+  len: string;
   url: string;
   /** the still in public/video/, at its own size */
   w: number;
@@ -32,6 +34,7 @@ export const CLIENT_VIDEOS: ClientVideo[] = [
     slug: "bmw-motorrad-moto-sezona",
     client: "BMW Motorrad",
     year: 2024,
+    len: "0:55",
     url: yt("H7z0p1ZxEQI"),
     ...LANDSCAPE,
     sr: {
@@ -48,6 +51,7 @@ export const CLIENT_VIDEOS: ClientVideo[] = [
     client: "Olimpijski komitet Srbije",
     clientEn: "Olympic Committee of Serbia",
     year: 2026,
+    len: "2:09",
     url: ig("DfCMi-noMsM"),
     w: 1276,
     h: 718,
@@ -64,6 +68,7 @@ export const CLIENT_VIDEOS: ClientVideo[] = [
     slug: "2hot4stage-red-bull-dys",
     client: "2Hot4Stage",
     year: 2026,
+    len: "1:14",
     url: ig("Dd8pnw8O3_1"),
     ...VERTICAL,
     sr: {
@@ -79,6 +84,7 @@ export const CLIENT_VIDEOS: ClientVideo[] = [
     slug: "elite-ceca-1",
     client: "Elite Zürich",
     year: 2026,
+    len: "1:11",
     url: ig("DX4kvBBME7X"),
     ...VERTICAL,
     sr: {
@@ -94,6 +100,7 @@ export const CLIENT_VIDEOS: ClientVideo[] = [
     slug: "2hot4stage-show-up",
     client: "2Hot4Stage",
     year: 2026,
+    len: "0:43",
     url: ig("DcssH7cuicG"),
     ...VERTICAL,
     sr: {
@@ -109,6 +116,7 @@ export const CLIENT_VIDEOS: ClientVideo[] = [
     slug: "elite-ceca-2",
     client: "Elite Zürich",
     year: 2026,
+    len: "0:33",
     url: ig("DYFgFTds14r"),
     ...VERTICAL,
     sr: {
@@ -124,6 +132,7 @@ export const CLIENT_VIDEOS: ClientVideo[] = [
     slug: "outspring",
     client: "Outspring Clothing",
     year: 2024,
+    len: "0:16",
     url: ig("DAQW6aANj4M"),
     ...VERTICAL,
     sr: {
@@ -139,6 +148,7 @@ export const CLIENT_VIDEOS: ClientVideo[] = [
     slug: "24-cypher-cat",
     client: "24",
     year: 2024,
+    len: "0:12",
     url: ig("DDLIoXbtHDp"),
     ...VERTICAL_SMALL,
     sr: {
@@ -154,6 +164,7 @@ export const CLIENT_VIDEOS: ClientVideo[] = [
     slug: "24-nova-kolekcija",
     client: "24",
     year: 2026,
+    len: "0:20",
     url: ig("DWZ702GDXHd"),
     ...VERTICAL_SMALL,
     sr: {
@@ -185,5 +196,6 @@ export const VIDEO_ROWS: ClientVideo[][] = [
 export const HOME_VIDEOS: ClientVideo[] = ["bmw-motorrad-moto-sezona", "oks-urban-sport-fest", "2hot4stage-red-bull-dys", "elite-ceca-1"].map(bySlug);
 
 export const stillSrc = (v: ClientVideo) => `/video/${v.slug}.webp`;
-/** four muted seconds from the video, looped on the card */
-export const loopSrc = (v: ClientVideo) => `/video/${v.slug}-loop.mp4`;
+/** four muted seconds from the video, looped on the card; the file is in
+ * public/video/, served at /v/ by cf-worker.js so Safari gets byte ranges */
+export const loopSrc = (v: ClientVideo) => `/v/${v.slug}-loop.mp4`;

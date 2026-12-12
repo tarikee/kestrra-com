@@ -9,12 +9,12 @@
 
   // The 139 prerendered pages and every image derivative are served straight
   // from static assets — free, unmetered, and never touched by the Worker.
-  // Only the inquiry action costs a request, and the /video/ loops, which
-  // go through cf-worker.js so Safari gets the byte ranges it asks for.
+  // Only the inquiry action costs a request, and the video loops at /v/,
+  // which cf-worker.js reads from /video/ so Safari gets the byte ranges it
+  // asks for.
   "assets": {
     "directory": ".open-next/assets",
-    "binding": "ASSETS",
-    "run_worker_first": ["/video/*"]
+    "binding": "ASSETS"
   },
 
   // ⚠️ Two hostnames, both exact. NEVER a wildcard.

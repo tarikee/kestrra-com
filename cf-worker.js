@@ -5,11 +5,13 @@ export { DOQueueHandler, DOShardedTagCache, BucketCachePurge } from "./.open-nex
 /**
  * Static assets come back whole, even when the browser asks for a range.
  * Safari plays a video only when a range request gets a 206 with just that
- * part, so the short loops in /video/ are cut here. The files are small, so
- * the whole file is read and sliced.
+ * part, so the short loops are linked at /v/, where no asset sits and this
+ * worker runs: it reads the file from /video/ and cuts the range. The files
+ * are small, so the whole file is read and sliced.
  */
-async function videoFile(request, env) {
-  const whole = await env.ASSETS.fetch(new Request(request.url, { method: "GET" }));
+async function videoFile(request, env, pathname) {
+  const file = new URL(`/video/${pathname.slice(3)}`, request.url);
+  const whole = await env.ASSETS.fetch(new Request(file, { method: "GET" }));
   if (whole.status !== 200) return whole;
 
   const headers = new Headers(whole.headers);
@@ -45,8 +47,7 @@ async function videoFile(request, env) {
 export default {
   async fetch(request, env, ctx) {
     const { pathname } = new URL(request.url);
-    if (pathname.startsWith("/video/") && pathname.endsWith(".mp4")) return videoFile(request, env);
-    if (pathname.startsWith("/video/")) return env.ASSETS.fetch(request);
+    if (/^\/v\/[a-z0-9-]+\.mp4$/.test(pathname)) return videoFile(request, env, pathname);
     return next.fetch(request, env, ctx);
   },
 };
