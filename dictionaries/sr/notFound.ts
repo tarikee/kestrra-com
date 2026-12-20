@@ -8,6 +8,6 @@ export const notFound: typeof En = {
   "body": "Ova stranica ne postoji ili je premeštena. Sav rad je i dalje ovde.",
   "home": "nazad na početnu",
   "sets": "setovi →",
-  "film": "video →",
+  "film": "color grading →",
   "inquiry": "pošaljite upit →"
 };

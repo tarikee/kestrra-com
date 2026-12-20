@@ -32,7 +32,7 @@ export const meta = {
     "description": "What Kestrra collects through the inquiry form, why, for how long, and who handles it."
   },
   "license": {
-    "title": "Image licensing",
+    "title": "Photo licensing",
     "description": "All photographs on kestrra.com are © Tarik Ramadani, all rights reserved. How to request a license."
   }
 };

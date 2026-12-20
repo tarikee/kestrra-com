@@ -1,5 +1,5 @@
 export const sets = {
-  "kicker": "Photo & film",
+  "kicker": "Photo and video",
   "h1": "Sets",
   "sub": "Selected sets · commissioned and personal",
   "sectionLabel": "Sets",

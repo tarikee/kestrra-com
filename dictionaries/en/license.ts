@@ -1,6 +1,6 @@
 export const license = {
   eyebrow: "Licensing",
-  title: "Image licensing",
+  title: "Photo licensing",
   sub: "© Tarik Ramadani · All rights reserved",
   email: "hello@kestrra.com",
   rows: [

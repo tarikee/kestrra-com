@@ -80,7 +80,7 @@ export const dev = {
       alt: "Frames: three photographs laid across six carousel slides, with the layers panel open.",
     },
     "kestrra-com": {
-      line: "This site. A photography and film portfolio with its own image pipeline, a rotating hero and an inquiry form. Our photos, our build, in two languages.",
+      line: "This site. A photography and video portfolio with its own image pipeline, a rotating hero and an inquiry form. Our photos, our build, in two languages.",
       role: "design, build and photography",
       alt: "The kestrra.com home page: the wordmark beside a photograph from one of the sets.",
     },

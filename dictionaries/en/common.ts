@@ -1,13 +1,14 @@
 export const common = {
   "nav": {
     "sets": "Sets",
-    "film": "Film",
+    "film": "Color grading",
+    "videoProduction": "Video production",
     "gallery": "Gallery",
-    "development": "Development",
+    "development": "Websites and software",
     "services": "Services",
     "about": "About",
     "inquire": "Inquire",
-    "photoAndFilm": "Photo & film",
+    "photoAndFilm": "Photo and video",
     "menu": "menu",
     "close": "close",
     "menuLabel": "Menu",

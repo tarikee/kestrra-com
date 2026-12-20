@@ -42,8 +42,7 @@ export function SiteNav() {
           <Wordmark className="h-[1.05rem] w-auto" />
         </Link>
         <PhoneMenu pathname={pathname} />
-        <div className="hidden items-center gap-7 whitespace-nowrap md:flex">
-          <PhotoMenu pathname={pathname} />
+        <div className="hidden items-center gap-4 whitespace-nowrap md:flex lg:gap-7">
           <Link
             href={h("/dev")}
             className={`tap t-color hover:text-hi ${
@@ -51,6 +50,15 @@ export function SiteNav() {
             }`}
           >
             {t.nav.development}
+          </Link>
+          <PhotoMenu pathname={pathname} />
+          <Link
+            href={h("/services")}
+            className={`tap t-color hover:text-hi ${
+              servicesOn(pathname) ? "text-hi" : "text-mid"
+            }`}
+          >
+            {t.nav.services}
           </Link>
           <Link
             href={h("/about")}
@@ -96,11 +104,9 @@ function PhoneMenu({ pathname }: { pathname: string }) {
   const t = useDict().common;
   const h = useHref();
   const rows = [
-    { href: "/sets", label: t.nav.sets, on: pathname === "/sets" || pathname.startsWith("/sets/") },
-    { href: "/film", label: t.nav.film, on: pathname === "/film" },
-    { href: "/gallery", label: t.nav.gallery, on: pathname === "/gallery" },
     { href: "/dev", label: t.nav.development, on: pathname === "/dev" },
-    { href: "/services", label: t.nav.services, on: pathname === "/services" },
+    ...photoItems(t, pathname),
+    { href: "/services", label: t.nav.services, on: servicesOn(pathname) },
     { href: "/about", label: t.nav.about, on: pathname === "/about" },
   ];
 
@@ -200,11 +206,7 @@ function PhotoMenu({
   const t = useDict().common;
   const h = useHref();
 
-  const items = [
-    { href: "/sets", label: t.nav.sets, on: pathname === "/sets" || pathname.startsWith("/sets/") },
-    { href: "/film", label: t.nav.film, on: pathname === "/film" },
-    { href: "/gallery", label: t.nav.gallery, on: pathname === "/gallery" },
-  ];
+  const items = photoItems(t, pathname);
   const here = items.some((i) => i.on);
 
   const clear = () => {
@@ -341,3 +343,17 @@ function PhotoMenu({
     </div>
   );
 }
+
+/** the photo and video pages, in one order for the header menu and the phone menu */
+function photoItems(t: ReturnType<typeof useDict>["common"], pathname: string) {
+  return [
+    { href: "/video-production", label: t.nav.videoProduction, on: pathname === "/video-production" },
+    { href: "/film", label: t.nav.film, on: pathname === "/film" },
+    { href: "/sets", label: t.nav.sets, on: pathname === "/sets" || pathname.startsWith("/sets/") },
+    { href: "/gallery", label: t.nav.gallery, on: pathname === "/gallery" },
+  ];
+}
+
+/** the services hub and the service pages listed on it */
+const SERVICE_PAGES = ["/services", "/website-maintenance", "/celebration-photographer", "/wedding-photographer"];
+const servicesOn = (pathname: string) => SERVICE_PAGES.includes(pathname);

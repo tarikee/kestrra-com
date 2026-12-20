@@ -3,7 +3,8 @@ import type { common as En } from "../en/common";
 export const common: typeof En = {
   "nav": {
     "sets": "Setovi",
-    "film": "Video",
+    "film": "Color grading",
+    "videoProduction": "Video produkcija",
     "gallery": "Galerija",
     "development": "Sajtovi i softver",
     "services": "Usluge",

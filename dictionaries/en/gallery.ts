@@ -1,5 +1,5 @@
 export const gallery = {
-  "kicker": "Photo & film",
+  "kicker": "Photo and video",
   "h1": "Gallery",
   "sub": "Ordered by light, darkest first",
   "ctaQuestion": "A shoot in mind?",
