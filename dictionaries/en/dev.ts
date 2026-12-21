@@ -1,5 +1,5 @@
 export const dev = {
-  h1Sr: "Kestrra, websites, apps and software, built in Belgrade",
+  h1: "Website and app development in Belgrade",
   tags: "websites · apps · software",
   lead: "Websites and apps for businesses, with the photos that go with them.",
   body: "Designed, built, hosted and looked after. This site included.",

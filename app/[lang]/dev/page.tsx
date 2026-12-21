@@ -71,8 +71,7 @@ export default async function DevPage({ params }: { params: Promise<{ lang: stri
           spill="#5b544d"
           lean
           top={<CraftSwitch current="dev" />}
-          title={t.sectionHead}
-          srTitle={t.h1Sr}
+          title={t.h1}
           tags={t.tags.split(" · ")}
           lead={t.lead}
           body={

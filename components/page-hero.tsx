@@ -20,7 +20,6 @@ const LEAN_ASIDE = { transform: "translate3d(calc(var(--px, 0) * -4px), calc(var
 export function PageHero({
   variant = "index",
   title,
-  srTitle,
   top,
   tags,
   lead,
@@ -35,8 +34,6 @@ export function PageHero({
 }: {
   variant?: "media" | "index" | "plain";
   title: string;
-  /** the full heading for search and screen readers, when the shown title is short */
-  srTitle?: string;
   top?: React.ReactNode;
   tags?: React.ReactNode[];
   lead?: string;
@@ -60,18 +57,9 @@ export function PageHero({
       {media && <div className={s.media}>{media}</div>}
       <MetaLight className={s.words} style={lean ? LEAN_WORDS : undefined}>
         {top && <div className="mb-6 md:mb-8">{top}</div>}
-        {srTitle ? (
-          <h1 className="type-hero m-0 max-w-[16ch] text-balance text-hi">
-            <span aria-hidden="true">
-              <LetterLight as="span">{title}</LetterLight>
-            </span>
-            <span className="sr-only">{srTitle}</span>
-          </h1>
-        ) : (
-          <LetterLight as="h1" className="type-hero m-0 max-w-[16ch] text-balance text-hi">
-            {title}
-          </LetterLight>
-        )}
+        <LetterLight as="h1" className="type-hero m-0 max-w-[16ch] text-balance text-hi">
+          {title}
+        </LetterLight>
         {tags && tags.length > 0 && (
           <p className={`type-meta mt-4 md:mt-5 ${variant === "plain" ? "text-mid" : "text-value"}`} data-lit>
             <DotList items={tags} />

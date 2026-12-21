@@ -1,7 +1,7 @@
 import type { dev as En } from "../en/dev";
 
 export const dev: typeof En = {
-  h1Sr: "Izrada sajtova i aplikacija, Kestrra Studio iz Beograda",
+  h1: "Izrada sajtova i aplikacija u Beogradu",
   tags: "sajtovi · aplikacije · softver",
   lead: "Sajtovi i aplikacije za firme, uz fotografije koje idu uz njih.",
   body: "Dizajn, izrada, hosting i održavanje, od početka do kraja. Ovaj sajt takođe.",
