@@ -4,8 +4,8 @@ export const home: typeof En = {
   "hero": {
     "h1": "Kestrra: sajtovi i softver, fotografija i video u Beogradu",
     "kicker": "softver · foto · video",
-    "lead": "Treba vam sajt ili snimanje?",
-    "based": "Mali studio iz Beograda. Radimo i jedno i drugo, posebno ili zajedno.",
+    "lead": "Sajtovi i aplikacije, fotografija i video. Posebno ili zajedno.",
+    "based": "Beograd. Sajtovi za klijente bilo gde, snimanja u Srbiji i širom Evrope.",
     "doorDev": "Sajtovi i softver",
     "doorDevNote": "Dizajn, izrada i hosting",
     "doorPhoto": "Foto i video",
