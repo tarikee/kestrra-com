@@ -380,7 +380,7 @@
   line-height: 1.5;
 }
 .lead {
-  margin-block: 0;
+  margin-bottom: 0;
   max-width: 20ch;
   color: var(--color-hi);
   font-size: clamp(1.625rem, 1.05rem + 1.9vw, 2.625rem);
@@ -439,7 +439,7 @@
   color: var(--color-hi);
 }
 .leadXl {
-  margin-block: 0;
+  margin-bottom: 0;
   max-width: 17ch;
   color: var(--color-hi);
   font-size: clamp(2rem, 1.15rem + 3vw, 3.75rem);
@@ -449,7 +449,7 @@
 }
 .proof {
   margin-bottom: 0;
-  max-width: 48ch;
+  max-width: 44ch;
   color: var(--color-low);
   font-size: 0.875rem;
   font-weight: 450;
