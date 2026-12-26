@@ -380,7 +380,7 @@
   line-height: 1.5;
 }
 .lead {
-  margin-block: 0;
+  margin-bottom: 0;
   max-width: 20ch;
   color: var(--color-hi);
   font-size: clamp(1.625rem, 1.05rem + 1.9vw, 2.625rem);
@@ -449,6 +449,7 @@
   justify-content: space-between;
   gap: 1rem;
   min-height: 3.25rem;
+  padding-block: 0.75rem;
   border-bottom: 1px solid rgb(var(--cream) / 0.2);
   color: var(--color-hi);
   font-size: clamp(1.125rem, 1rem + 0.5vw, 1.375rem);
@@ -460,6 +461,17 @@
 .door:hover,
 .door:focus-visible {
   border-bottom-color: var(--color-hi);
+}
+.doorText {
+  display: grid;
+  gap: 0.125rem;
+}
+.doorNote {
+  color: var(--color-mid);
+  font-size: 0.9375rem;
+  font-weight: 450;
+  letter-spacing: 0;
+  line-height: 1.4;
 }
 .doorArrow {
   font-family: var(--font-mono);

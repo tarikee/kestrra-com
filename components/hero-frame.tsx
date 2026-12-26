@@ -179,12 +179,6 @@ export interface HeroSlide {
   spill: string;
 }
 
-/** a link label as a door: its arrow drawn apart, sentence case */
-const door = (label: string) => {
-  const t = label.replace(/\s*[→↓]\s*$/, "");
-  return t.charAt(0).toUpperCase() + t.slice(1);
-};
-
 /** how long a frame holds before it gives way */
 const HOLD = 7000;
 
@@ -392,11 +386,17 @@ export function HeroFrame({ slides, lang }: { slides: HeroSlide[]; lang: Lang })
         </p>
         <div className={`${styles.doors} mt-6 md:mt-8`}>
           <Link href={href("/dev")} className={styles.door}>
-            <span>{door(ui.devArrow)}</span>
+            <span className={styles.doorText}>
+              {ui.doorDev}
+              <span className={styles.doorNote}>{ui.doorDevNote}</span>
+            </span>
             <span className={styles.doorArrow} aria-hidden="true">→</span>
           </Link>
           <a href="#work" className={styles.door}>
-            <span>{door(ui.photoDown)}</span>
+            <span className={styles.doorText}>
+              {ui.doorPhoto}
+              <span className={styles.doorNote}>{ui.doorPhotoNote}</span>
+            </span>
             <span className={styles.doorArrow} aria-hidden="true">↓</span>
           </a>
         </div>
