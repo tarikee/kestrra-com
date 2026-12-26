@@ -24,6 +24,7 @@ import { path, type Lang } from "@/lib/i18n";
 import { dict } from "@/dictionaries";
 import { fmt } from "@/lib/i18n";
 import { WORDMARK_GLYPHS, WORDMARK_VIEWBOX } from "./wordmark/wordmark-data";
+import { StudioLockup } from "./wordmark/studio-lockup";
 import styles from "./hero-frame.module.css";
 
 const VB = WORDMARK_VIEWBOX.split(" ").map(Number);
@@ -367,7 +368,13 @@ export function HeroFrame({ slides, lang }: { slides: HeroSlide[]; lang: Lang })
 
       <MetaLight className={styles.words}>
         <h1 className="m-0">
-          <GlitchMark className="h-auto w-[min(80vw,36rem)] text-hi" decorative />
+          {/* the one-line logo, still: the bird comes up first, then the name */}
+          <StudioLockup
+            className={styles.logo}
+            birdClassName={styles.bird}
+            nameClassName={styles.name}
+            decorative
+          />
           <span className="sr-only">{ui.h1}</span>
         </h1>
         <p className="type-meta mt-3 text-value md:mt-5" data-lit>

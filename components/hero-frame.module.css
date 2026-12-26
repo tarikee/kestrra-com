@@ -335,3 +335,30 @@
 .slide[data-flip] img {
   transform: scaleX(-1);
 }
+
+/* the 2027 logo in the hero: one line, one flat colour, never moving. It
+   comes up from dark the way the frames do, the bird a beat before the name */
+.logo {
+  display: block;
+  width: min(80vw, 34rem);
+  height: auto;
+  color: var(--color-hi);
+}
+.bird,
+.name {
+  animation: logo-up calc(var(--duration-slow) * 2) var(--ease-smooth-out) both;
+}
+.name {
+  animation-delay: var(--duration-slow);
+}
+@keyframes logo-up {
+  from {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bird,
+  .name {
+    animation: none;
+  }
+}
