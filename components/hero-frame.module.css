@@ -430,3 +430,51 @@
 .into:hover {
   text-decoration-color: rgb(var(--cream) / 0.7);
 }
+
+/* option C: two doors, one per kind of visitor, then the button for both */
+.logoMd {
+  display: block;
+  width: min(68vw, 22rem);
+  height: auto;
+  color: var(--color-hi);
+}
+.doors {
+  display: grid;
+  max-width: 26rem;
+  border-top: 1px solid rgb(var(--cream) / 0.2);
+}
+.door {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 3.25rem;
+  border-bottom: 1px solid rgb(var(--cream) / 0.2);
+  color: var(--color-hi);
+  font-size: clamp(1.125rem, 1rem + 0.5vw, 1.375rem);
+  font-weight: 560;
+  letter-spacing: -0.02em;
+  text-decoration: none;
+  transition: color var(--duration-fast) var(--ease-out), border-color var(--duration-fast) var(--ease-out);
+}
+.door:hover,
+.door:focus-visible {
+  border-bottom-color: var(--color-hi);
+}
+.doorArrow {
+  font-family: var(--font-mono);
+  font-size: 1rem;
+  color: var(--color-mid);
+  transition: transform var(--duration-fast) var(--ease-smooth-out), color var(--duration-fast) var(--ease-out);
+}
+.door:hover .doorArrow,
+.door:focus-visible .doorArrow {
+  color: var(--color-hi);
+  transform: translateX(0.2rem);
+}
+@media (prefers-reduced-motion: reduce) {
+  .door:hover .doorArrow,
+  .door:focus-visible .doorArrow {
+    transform: none;
+  }
+}

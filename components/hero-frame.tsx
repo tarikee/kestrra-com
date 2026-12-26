@@ -179,6 +179,12 @@ export interface HeroSlide {
   spill: string;
 }
 
+/** a link label as a door: its arrow drawn apart, sentence case */
+const door = (label: string) => {
+  const t = label.replace(/\s*[→↓]\s*$/, "");
+  return t.charAt(0).toUpperCase() + t.slice(1);
+};
+
 /** how long a frame holds before it gives way */
 const HOLD = 7000;
 
@@ -367,40 +373,40 @@ export function HeroFrame({ slides, lang }: { slides: HeroSlide[]; lang: Lang })
       </div>
 
       <MetaLight className={styles.words}>
+        {/* two kinds of visitor, two doors: each finds their own way in
+            first, and the button is there for both */}
         <h1 className="m-0">
-          {/* the one-line logo, still: the bird comes up first, then the name */}
           <StudioLockup
-            className={styles.logo}
+            className={styles.logoMd}
             birdClassName={styles.bird}
             nameClassName={styles.name}
             decorative
           />
           <span className="sr-only">{ui.h1}</span>
         </h1>
-        <p className={`${styles.kicker} mt-5 md:mt-7`} data-lit>
-          {ui.kicker}
-        </p>
-        <p className={`${styles.lead} mt-2 text-balance md:mt-3`}>
+        <p className={`${styles.lead} mt-6 text-balance md:mt-8`}>
           {ui.lead}
         </p>
         <p className={`${styles.based} mt-3 md:mt-4`}>
           {ui.based}
         </p>
-        <div className="mt-5 flex flex-wrap items-center gap-x-8 gap-y-4 md:mt-8">
+        <div className={`${styles.doors} mt-6 md:mt-8`}>
+          <Link href={href("/dev")} className={styles.door}>
+            <span>{door(ui.devArrow)}</span>
+            <span className={styles.doorArrow} aria-hidden="true">→</span>
+          </Link>
+          <a href="#work" className={styles.door}>
+            <span>{door(ui.photoDown)}</span>
+            <span className={styles.doorArrow} aria-hidden="true">↓</span>
+          </a>
+        </div>
+        <div className="mt-6 md:mt-7">
           <Link href={href("/inquiry")} className="btn">
             <span className="btn-label">{ui.writeToMe}</span>
             <span className="btn-arrow" aria-hidden="true">
               <span>→</span>
             </span>
           </Link>
-          <span className="flex flex-wrap gap-x-7 gap-y-3">
-            <Link href={href("/dev")} className="dev-link t-color type-meta" data-lit>
-              {ui.devArrow}
-            </Link>
-            <a href="#work" className="dev-link t-color type-meta" data-lit>
-              {ui.photoDown}
-            </a>
-          </span>
         </div>
       </MetaLight>
 
