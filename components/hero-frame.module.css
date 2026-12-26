@@ -396,3 +396,37 @@
   font-weight: 450;
   line-height: 1.5;
 }
+
+/* the words, the caption and the cue in cream, the 2027 colour for every
+   logo and all text on night. Only the type changes: the frames, the smoke
+   and the hairlines keep the light they had. */
+.words,
+.title,
+.cue {
+  --cream: 236 228 214;
+  --color-hi: rgb(var(--cream));
+  --color-mid: rgb(var(--cream) / 0.68);
+  --color-low: rgb(var(--cream) / 0.62);
+  --color-value: rgb(var(--cream) / 0.78);
+}
+.words :global(.btn),
+.words :global(.btn-arrow) {
+  border-color: rgb(var(--cream) / 0.34);
+}
+.words :global(.btn:hover),
+.words :global(.btn:focus-visible) {
+  border-color: var(--color-hi);
+}
+.words :global(.btn:hover .btn-arrow),
+.words :global(.btn:focus-visible .btn-arrow) {
+  border-color: rgb(8 9 10 / 0.22);
+}
+.words :global(.dev-link),
+.into {
+  text-decoration-color: rgb(var(--cream) / 0.28);
+}
+.words :global(.dev-link:hover),
+.words :global(.dev-link:focus-visible),
+.into:hover {
+  text-decoration-color: rgb(var(--cream) / 0.7);
+}
