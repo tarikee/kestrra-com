@@ -377,10 +377,7 @@ export function HeroFrame({ slides, lang }: { slides: HeroSlide[]; lang: Lang })
           />
           <span className="sr-only">{ui.h1}</span>
         </h1>
-        <p className={`${styles.kicker} mt-5 md:mt-7`} data-lit>
-          {ui.kicker}
-        </p>
-        <p className={`${styles.lead} mt-2 text-balance md:mt-3`}>
+        <p className={`${styles.lead} mt-6 text-balance md:mt-8`}>
           {ui.lead}
         </p>
         <p className={`${styles.based} mt-3 md:mt-4`}>

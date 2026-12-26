@@ -380,7 +380,7 @@
   line-height: 1.5;
 }
 .lead {
-  margin-block: 0;
+  margin-bottom: 0;
   max-width: 20ch;
   color: var(--color-hi);
   font-size: clamp(1.625rem, 1.05rem + 1.9vw, 2.625rem);
