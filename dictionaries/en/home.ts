@@ -2,8 +2,8 @@ export const home = {
   "hero": {
     "h1": "Kestrra: websites and software, photography and video in Belgrade",
     "kicker": "development · photo · video",
-    "lead": "Websites and apps, photography and video. On their own or together.",
-    "based": "Belgrade. Websites for clients anywhere, shoots in Serbia and across Europe.",
+    "lead": "Websites, and the photos and video that go on them.",
+    "based": "A small studio in Belgrade. Websites for clients anywhere, shoots in Serbia and across Europe.",
     "writeToMe": "write to us",
     "scroll": "scroll",
     "photoDown": "photo ↓",
