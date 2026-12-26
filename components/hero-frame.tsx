@@ -25,7 +25,6 @@ import { dict } from "@/dictionaries";
 import { fmt } from "@/lib/i18n";
 import { WORDMARK_GLYPHS, WORDMARK_VIEWBOX } from "./wordmark/wordmark-data";
 import { StudioLockup } from "./wordmark/studio-lockup";
-import { CLIENTS } from "@/content/clients";
 import styles from "./hero-frame.module.css";
 
 const VB = WORDMARK_VIEWBOX.split(" ").map(Number);
@@ -402,7 +401,7 @@ export function HeroFrame({ slides, lang }: { slides: HeroSlide[]; lang: Lang })
           </span>
         </div>
         <p className={`${styles.proof} mt-5 md:mt-6`}>
-          {dict(lang).home.clients.head}: {CLIENTS.slice(0, 3).map((c) => c.name).join(" · ")}
+          {ui.proof}
         </p>
       </MetaLight>
 
