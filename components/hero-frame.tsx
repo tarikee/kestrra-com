@@ -377,13 +377,13 @@ export function HeroFrame({ slides, lang }: { slides: HeroSlide[]; lang: Lang })
           />
           <span className="sr-only">{ui.h1}</span>
         </h1>
-        <p className="type-meta mt-3 text-value md:mt-5" data-lit>
+        <p className={`${styles.kicker} mt-5 md:mt-7`} data-lit>
           {ui.kicker}
         </p>
-        <p className="type-lead mt-2 max-w-[28ch] text-balance text-hi md:mt-3">
+        <p className={`${styles.lead} mt-2 text-balance md:mt-3`}>
           {ui.lead}
         </p>
-        <p className="type-body mt-1 max-w-[38ch] text-mid md:mt-2">
+        <p className={`${styles.based} mt-3 md:mt-4`}>
           {ui.based}
         </p>
         <div className="mt-5 flex flex-wrap items-center gap-x-8 gap-y-4 md:mt-8">
@@ -467,7 +467,7 @@ export function HeroFrame({ slides, lang }: { slides: HeroSlide[]; lang: Lang })
           </>
         )}
 
-        <p className={`${styles.title} type-body text-hi`} aria-live={running ? "off" : "polite"}>
+        <p className={styles.title} aria-live={running ? "off" : "polite"}>
           {/* the set's name is the way into it for keyboards; the picture
               is the way in for everyone else */}
           {slide.href ? (
@@ -483,7 +483,7 @@ export function HeroFrame({ slides, lang }: { slides: HeroSlide[]; lang: Lang })
       </div>
 
       {/* the hero fills the screen, so say there is more under it */}
-      <a href="#work" className={`${styles.cue} type-meta-sm text-low`} data-lit>
+      <a href="#work" className={`${styles.cue} type-meta-sm`} data-lit>
         <span className={styles.cueLine} aria-hidden="true" />
         {ui.scroll}
       </a>

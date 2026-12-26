@@ -84,6 +84,10 @@
   grid-area: title;
   min-width: 0;
   margin: 0;
+  color: var(--color-hi);
+  font-size: 1rem;
+  font-weight: 450;
+  line-height: 1.5;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -252,6 +256,7 @@
    words already run past the fold. */
 .cue {
   display: none;
+  color: var(--color-low);
 }
 @media (min-width: 768px) {
   .cue {
@@ -361,4 +366,33 @@
   .name {
     animation: none;
   }
+}
+
+/* the words in the 2027 type: Overused Grotesk for everything that reads,
+   Fragment Mono kept for the small controls (the button, the two links, the
+   scroll cue). Headline 560 with tight tracking, text 450 at 16 to 17px. */
+.kicker {
+  margin-bottom: 0;
+  color: var(--color-value);
+  font-size: 0.9375rem;
+  font-weight: 450;
+  letter-spacing: 0.005em;
+  line-height: 1.5;
+}
+.lead {
+  margin-block: 0;
+  max-width: 20ch;
+  color: var(--color-hi);
+  font-size: clamp(1.625rem, 1.05rem + 1.9vw, 2.625rem);
+  font-weight: 560;
+  letter-spacing: -0.036em;
+  line-height: 1.04;
+}
+.based {
+  margin-bottom: 0;
+  max-width: 40ch;
+  color: var(--color-mid);
+  font-size: clamp(1rem, 0.96rem + 0.15vw, 1.0625rem);
+  font-weight: 450;
+  line-height: 1.5;
 }
