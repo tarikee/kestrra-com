@@ -25,6 +25,7 @@ import { dict } from "@/dictionaries";
 import { fmt } from "@/lib/i18n";
 import { WORDMARK_GLYPHS, WORDMARK_VIEWBOX } from "./wordmark/wordmark-data";
 import { StudioLockup } from "./wordmark/studio-lockup";
+import { CLIENTS } from "@/content/clients";
 import styles from "./hero-frame.module.css";
 
 const VB = WORDMARK_VIEWBOX.split(" ").map(Number);
@@ -367,26 +368,24 @@ export function HeroFrame({ slides, lang }: { slides: HeroSlide[]; lang: Lang })
       </div>
 
       <MetaLight className={styles.words}>
+        {/* one thing to read first: the promise. The logo signs it, small,
+            and the proof sits right under the button */}
         <h1 className="m-0">
-          {/* the one-line logo, still: the bird comes up first, then the name */}
           <StudioLockup
-            className={styles.logo}
+            className={styles.logoSm}
             birdClassName={styles.bird}
             nameClassName={styles.name}
             decorative
           />
           <span className="sr-only">{ui.h1}</span>
         </h1>
-        <p className={`${styles.kicker} mt-5 md:mt-7`} data-lit>
-          {ui.kicker}
-        </p>
-        <p className={`${styles.lead} mt-2 text-balance md:mt-3`}>
+        <p className={`${styles.leadXl} mt-6 text-balance md:mt-8`}>
           {ui.lead}
         </p>
         <p className={`${styles.based} mt-3 md:mt-4`}>
           {ui.based}
         </p>
-        <div className="mt-5 flex flex-wrap items-center gap-x-8 gap-y-4 md:mt-8">
+        <div className="mt-6 flex flex-wrap items-center gap-x-8 gap-y-4 md:mt-8">
           <Link href={href("/inquiry")} className="btn">
             <span className="btn-label">{ui.writeToMe}</span>
             <span className="btn-arrow" aria-hidden="true">
@@ -402,6 +401,9 @@ export function HeroFrame({ slides, lang }: { slides: HeroSlide[]; lang: Lang })
             </a>
           </span>
         </div>
+        <p className={`${styles.proof} mt-5 md:mt-6`}>
+          {dict(lang).home.clients.head}: {CLIENTS.slice(0, 3).map((c) => c.name).join(" · ")}
+        </p>
       </MetaLight>
 
       <div

@@ -430,3 +430,28 @@
 .into:hover {
   text-decoration-color: rgb(var(--cream) / 0.7);
 }
+
+/* option B: the promise is the one big thing; the logo signs it */
+.logoSm {
+  display: block;
+  width: min(56vw, 15rem);
+  height: auto;
+  color: var(--color-hi);
+}
+.leadXl {
+  margin-block: 0;
+  max-width: 17ch;
+  color: var(--color-hi);
+  font-size: clamp(2rem, 1.15rem + 3vw, 3.75rem);
+  font-weight: 560;
+  letter-spacing: -0.036em;
+  line-height: 1.04;
+}
+.proof {
+  margin-bottom: 0;
+  max-width: 48ch;
+  color: var(--color-low);
+  font-size: 0.875rem;
+  font-weight: 450;
+  line-height: 1.5;
+}
