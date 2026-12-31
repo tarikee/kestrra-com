@@ -19,7 +19,7 @@ const RENAMED: Record<string, string> = { "2hot4stage": "dragons-mark" };
 
 /**
  * The bare kestrra.com picks the language. A choice made with the EN · SR
- * switch is kept in the "lang" cookie and always wins. Without one, visitors
+ * switch, or by opening /en, is kept in the "lang" cookie and always wins. Without one, visitors
  * from Serbia and its neighbours get the Serbian home page. Only "/" ever
  * switches: deep links open as linked, and crawlers and link previews are
  * never redirected (they see English, and hreflang points them to /sr).
@@ -59,10 +59,16 @@ export function middleware(req: NextRequest) {
   }
   const fixed = (sr ? "/sr" : "") + parts.join("/");
 
-  // /en and /en/... -> unprefixed
-  if (pathname === "/en" || pathname.startsWith("/en/")) {
+  // /en and /en/... -> unprefixed. Asking for /en is choosing English, so it is
+  // kept like a click on the switch; without that, "/" would send visitors from
+  // Serbia straight on to /sr. On www the bare domain comes first (below), since
+  // a cookie set on www is not sent to it.
+  if (!www && (pathname === "/en" || pathname.startsWith("/en/"))) {
     const rest = fixed.slice(3) || "/";
-    return NextResponse.redirect(new URL(rest + search, www ? "https://kestrra.com" : req.nextUrl.origin), 308);
+    const res = NextResponse.redirect(new URL(rest + search, req.nextUrl.origin), 308);
+    res.cookies.set("lang", "en", { path: "/", maxAge: 31536000, sameSite: "lax", secure: true });
+    res.headers.set("Cache-Control", "private, no-store");
+    return res;
   }
 
   if (www || changed) {
